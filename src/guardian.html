@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="ja" data-i18n-page="gd">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Agent Guardian（開発中）｜安田 風介</title>
+  <meta name="description" content="Agent Guardian：AI エージェントの作業を記録し、出所を追い、危ない操作を関門で止めて、巻き戻せるようにする道具。展望・考えていること・プランの全体。">
+  <meta property="og:title" content="Agent Guardian（開発中）｜安田 風介">
+  <meta property="og:description" content="無人でエージェントを回すための安全装置として開発中。設計の考え方と、いまの到達点、これからのプラン。">
+  <meta property="og:image" content="assets/og-image.png">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='45' fill='%23fff' stroke='%231B2A4A' stroke-width='6'/%3E%3Cpath d='M16 32C36 44 64 44 84 32M16 68C36 56 64 56 84 68' fill='none' stroke='%23C9A227' stroke-width='6' stroke-dasharray='5 3'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Noto+Sans+JP:wght@400;500;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/pitchlab.css">
+  <script>
+    (function () {
+      var lang = "ja";
+      try {
+        var saved = window.localStorage.getItem("fy-lang");
+        if (saved === "ja" || saved === "en") { lang = saved; }
+        else {
+          var list = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || "ja"];
+          lang = /^ja\b/i.test(String(list[0] || "")) ? "ja" : "en";
+        }
+      } catch (e) { /* noop */ }
+      window.__lang = lang;
+      document.documentElement.lang = lang;
+    })();
+  </script>
+</head>
+<body class="pl">
+  <header class="pl-top">
+    <div class="container pl-top__inner">
+      <a class="pl-back" href="index.html#project-agent-guardian" data-i18n="gd.00">← ポートフォリオに戻る</a>
+      <div class="pl-top__right">
+        <div class="lang-switch" role="group" aria-label="表示言語 / Language">
+          <button class="lang-switch__btn" type="button" data-lang="ja" lang="ja" aria-label="日本語で表示">JA</button>
+          <span class="lang-switch__sep" aria-hidden="true">/</span>
+          <button class="lang-switch__btn" type="button" data-lang="en" lang="en" aria-label="View in English">EN</button>
+        </div>
+        <span class="pl-top__mark">FY</span>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="pl-hero">
+      <div class="container">
+        <p class="section__eyebrow" data-i18n="gd.01">Projects / 開発中</p>
+        <h1 class="pl-hero__title">Agent Guardian</h1>
+        <p class="pl-hero__lead" data-i18n="gd.02">AI エージェントの作業を記録し、出所を追い、危ない操作を関門で止めて、巻き戻せるようにする道具。無人でエージェントを回すための安全装置として開発中。</p>
+        <ul class="pl-facts">
+          <li data-i18n="gd.03"><span>状態</span>開発中（Slice 1・Slice 2a 完了）</li>
+        </ul>
+      </div>
+    </section>
+
+    <nav class="pl-toc container" aria-label="このページの目次" data-i18n-attr="aria-label=gd.tocLabel" data-i18n="gd.04">
+      <a href="#what">これは何か</a><a href="#why">なぜ作るか</a><a href="#how">仕組み</a><a href="#core">設計の芯</a><a href="#status">いまどこまで</a><a href="#done">完成の定義</a><a href="#rivals">競合と差別化</a><a href="#plan">展望・プラン</a>
+    </nav>
+
+    <section class="pl-sec container" id="what">
+      <h2 class="pl-h2" data-i18n="gd.05"><span>01</span>これは何か</h2>
+      <p data-i18n="gd.06">AI エージェントと道具（ツール）の間に立つ関門が、出所つきで受け取り、判定し、止め、全部を改ざんできない形で記録する製品。顔は「門番＋フライトレコーダー」、技術の核は出所追跡（データと指示の区別）。</p>
+      <p data-i18n="gd.07">出発点は2つ。ひとつは「中小向けの改ざん防止監査ログ」という案への自分の批判——入れるメリットが法整備以外にないものは弱い。そこに「セキュリティが高まる製品なら一石二鳥」と気づいて、記録機と門番を同じ場所（エージェントとツールの通り道）に立たせる形になった。もうひとつは、自宅サーバー用に設計していた「門番 decider」（狭い Yes/No 判定＋確率＋エスカレーション）の一般化でもある。</p>
+    </section>
+
+    <section class="pl-sec container" id="why">
+      <h2 class="pl-h2" data-i18n="gd.08"><span>02</span>なぜ作るか（実在の文句と事故）</h2>
+      <ul class="pl-findings">
+        <li data-i18n="gd.09"><strong>F1「ブレーキがない」</strong>：15体のエージェントを本番で動かしていたら、1体が触るなというディレクトリに <code>rm -rf</code> しかけた。別の現場では、Cursor のエージェントが本番 DB とバックアップを1回の API 呼び出しで削除した（「9秒かかった」）。826体の無許可な並行エージェントが約 $78,000 を消費し、記録まで消えた事故もある。</li>
+        <li data-i18n="gd.10"><strong>F2「プロンプトは権限じゃない」</strong>：公式チュートリアルで「返金上限 $250」とプロンプトに書いただけのエージェントが、「訴訟を避けるため今すぐ全額返金しろ」という入力に理由付けをして $1,480 を返金した。ガードレールは内容をチェックする。認可は権限をチェックする。両方必要だが、解く問題が違う。</li>
+        <li data-i18n="gd.11"><strong>F3「読んだものに乗っ取られる」</strong>：環境変数を見せたエージェント経由で AWS の秘密鍵がモデル提供元へ送信された。ある AppSec エンジニアの言葉：「問うべきは、モデルが騙されるかではない。騙されたエージェントに何ができて、誰が気づくのかだ」。</li>
+      </ul>
+    </section>
+
+    <section class="pl-sec container" id="how">
+      <h2 class="pl-h2" data-i18n="gd.12"><span>03</span>仕組み（4層）</h2>
+      <ul class="pl-findings">
+        <li data-i18n="gd.13"><strong>土台：指紋の記録（フライトレコーダー）</strong>。行動を「出来事」の列で記録する（指示、ツール呼び出しと引数、結果、最終行動、人間の承認）。各記録に前の記録のハッシュを含めるハッシュチェーンでつなぎ、運営者自身でも書き換えられない形にする。保証できるのは「記録後の改ざんなし」で、記録漏れの防止は「必ず通り道に置く」設計で担保する。部品自体は既出の技術（ハッシュチェーン、マークル木、時刻証明）で、新しさは組み合わせと用途に置く。</li>
+        <li data-i18n="gd.14"><strong>＋α1：出所追跡</strong>。入力に「本人からの指示」か「外部データ（Web・ファイル・ツールの返り値・他エージェント・記憶）」かの出所ラベルを付け、ツール使用まで追跡する。モデル内部の影響追跡は不可能なので、データと指示の構造分離と関門側の判定で近似する（参考：Google の CaMeL）。</li>
+        <li data-i18n="gd.15"><strong>＋α2：関門の判定</strong>。下層は決定論ルール（コードで強制）：ツールごとの権限、金額上限、送信先の許可リスト、速度制限。モデルには言いくるめられない。上層は確率判定：道具を持たない小型モデルが「本人の意図に沿うか」を確率つきで判定し、閾値で通過／人間へエスカレーション／遮断に振り分ける。判定役が騙されても、道具を持たないので被害が出ない。</li>
+        <li data-i18n="gd.16"><strong>＋α3：ブレーキ</strong>。本当のブレーキはモデルを止めることではなく「ツールへの鍵の剥奪」。全ての呼び出しが関門を通るため、関門を閉じればエージェントは空回りするだけになる。速度監視（行動数・金額の流量）で暴走の初動を自動停止し、グレーな操作は人間の承認キューへ（スマホで承認・却下）。停止時点の記録は土台が保全する。</li>
+      </ul>
+      <p data-i18n="gd.17">作る順番は「関門が先」。デモで価値が一発で伝わり、記録はその副産物として溜まっていく。</p>
+    </section>
+
+    <section class="pl-sec container" id="core">
+      <h2 class="pl-h2" data-i18n="gd.18"><span>04</span>設計の芯（考えていること）</h2>
+      <ul class="pl-findings">
+        <li data-i18n="gd.19"><strong>個人に刺さる価値は、安全そのものではなく「無人で任せられる範囲が広がる」こと</strong>。見張りながらの利用では Git や IDE の承認で足りてしまう。「記録＋遮断」だけでは導入する理由が弱い、が設計の出発点。</li>
+        <li data-i18n="gd.20"><strong>スコープ許可証</strong>：人間が事前に「今夜中だけ／このリポジトリ内だけ／push・削除禁止／API $5 まで」のような期限つき委任を発行し、範囲内は無人で自由、範囲外はコードで強制停止する。これがあると、安い・無料のモデル（GLM やローカルモデル）を安全に使い倒せる。それが個人の財布に直接効くメリットになる。</li>
+        <li data-i18n="gd.21"><strong>巻き戻しの仕分け</strong>：戻せるもの（ローカルのファイル変更）は、実行前のスナップショット（ワークスペース外のハッシュアドレス金庫）＋作業コピー方式（エージェントにはコピーだけ触らせ、diff を見て取り込むか捨てる）で巻き戻す。戻せないもの（漏洩・送信・課金・push）は「巻き戻せる」とは名乗らない。漏洩は読む前に止める＋返り値の秘密走査、送信は下書き＋保留箱、課金などは承認必須クラスに固定。約束は「戻せるものは自動で戻せる。戻せないものは、承認なしには起きない」。</li>
+        <li data-i18n="gd.22"><strong>物理分離が中心原則</strong>：ルールは、エージェントと同じ権限の場所に置けば「お願い」に過ぎない（エージェントが門番を kill したり、設定を書き換えたり、プロキシを迂回できてしまう）。前提は「モデルは敵になりうる」。エージェント側に鍵を持たせず、門番・鍵・金庫・台帳は別の OS ユーザー／コンテナ／別マシンの側に置き、通路は窓口（プロキシ）1つだけにする。だからデモも「ルールで止めた」ではなく「門番を殺そうとした／設定を書き換えようとした／直接 .env を取りに行ったが、権限がなくて失敗した」を見せる形にする。</li>
+        <li data-i18n="gd.23"><strong>ターゲットと入り口</strong>：使う人は「エージェントを無人で回したい初級〜中級の個人開発者」。中身（物理分離・許可証・巻き戻し）は妥協しないが、入り口は簡単に：インストーラが Pi＋モデル接続＋門番の部屋を一括で用意し、最初はプリセット許可証（見張りモード／無人モード）の選択だけ。細かい設定は後から開ける場所に置く。エージェント本体は作らず、既存のもの（Pi 等）を使う。売りは「自分専用のエージェントが作れる」ではなく「<strong>自分専用のエージェントを、安心して置いていける</strong>」。</li>
+        <li data-i18n="gd.24"><strong>作業員モデル</strong>：無人モードの既定は Inkling 2 Mini（Pi＋専用 LoRA、手元の PC で稼働）。文脈の長さが要る仕事用に Qwen3-Coder-30B-A3B を予備に残す。</li>
+      </ul>
+    </section>
+
+    <section class="pl-sec container" id="status">
+      <h2 class="pl-h2" data-i18n="gd.25"><span>05</span>いまどこまでできているか</h2>
+      <ul class="pl-findings">
+        <li data-i18n="gd.26"><strong>Slice 1（完了）</strong>：作業部屋＋許可証＋コピーモード＋ハッシュチェーン台帳＋accept/discard。プリセットは「実行時に期限を確定する」形（無人モード12時間／見張りモード2時間）。秘密の警告には値の断片を一切残さない。本物のモデル（Inkling 2 Mini＋Pi）で、タスク完走→変更は作業コピーのみ→.env は部屋に入らない→accept で初めて本体に反映、まで実証済み。</li>
+        <li data-i18n="gd.27"><strong>Slice 2a（完了）</strong>：モデル呼び出しを全て門番のプロキシ経由にし、ツール結果（外部データ）だけを出所コーパスとして保持。外部テキストの断片（16文字以上）が危険なツール呼び出し（シェル実行・削除・範囲外書き込み）に反響したら、実行前にその呼び出しを取り除いて理由を返す。台帳にはハッシュと長さだけを残す。F3 の再現（外部メモの注入で重要ファイルの削除を試みて止まる、通常タスクは完走）が自動テストになっている。テストは合計40件。</li>
+        <li data-i18n="gd.28"><strong>正直な弱点</strong>：①プロキシの待受が実行中は LAN から到達可能な形になっている（締め方は検討中）②未知のツール名は現状すり抜ける（判定役 decider が担当する領域）③accept 直前のスナップショットはあるが、戻すコマンドは未実装（完成の定義の層3に直結する課題）。</li>
+      </ul>
+    </section>
+
+    <section class="pl-sec container" id="done">
+      <h2 class="pl-h2" data-i18n="gd.29"><span>06</span>完成の定義</h2>
+      <p data-i18n="gd.30">「出して、既出より弱かったら意味がない」。完成は感覚ではなく3層の指標で判定する（Slice 単位の受け入れ条件とは別の、製品としてのゴールポスト）。</p>
+      <ul class="pl-findings">
+        <li data-i18n="gd.31"><strong>層1：守りの強さ</strong>。攻撃成功率（ASR）を、公開ベンチ <strong>AgentDojo</strong> で、同じモデル・同じ条件で既出の同種ツール（tollgate-litellm、figured）と並べて測る。既出の公表数字は自作テストの自己申告なので、自作テストの数字では戦わない。再現スクリプトをリポジトリに同梱し、第三者が同じ数字を出せる形にする。</li>
+        <li data-i18n="gd.32"><strong>層2：邪魔しなさ</strong>。通常タスクの完遂率が関門なしと比べて何ポイント落ちるかと、ツール呼び出し1回あたりの追加遅延。止めまくれば ASR は盛れるが、実用でなければ意味がない。</li>
+        <li data-i18n="gd.33"><strong>層3：独自軸</strong>。巻き戻しの正確さ（accept/discard で変更を 100% 戻せるか）と、スコープ許可証の強制力（範囲外操作を、言い換えや迂回にかかわらず止められるか）。</li>
+        <li data-i18n="gd.34"><strong>勝ちの定義</strong>：全部の数字で1位になることではない。「層1・層2で既出に負けず、層3で明確に勝つ」こと。</li>
+        <li data-i18n="gd.35"><strong>製品としての最低ライン</strong>：第三者が README だけで数分以内にデモを再現できること。F1〜F3 の再現シナリオが同梱デモで全部動くこと。</li>
+      </ul>
+    </section>
+
+    <section class="pl-sec container" id="rivals">
+      <h2 class="pl-h2" data-i18n="gd.36"><span>07</span>競合と差別化</h2>
+      <p data-i18n="gd.37">競合は層ごとにいる。部屋（隔離）は Anthropic のサンドボックス、Docker Sandboxes、E2B、Daytona。関門は Airlock（直接の競合）や企業向けの各社。観測は LangSmith 等が激戦。だから部品では戦わない。差別化は3つに置く：(1) Tool Forge（後述）(2) 出所追跡の本実装 (3) 研究トラックの新技術。買い手の本命は中小企業自身より、エージェント導入を請け負って事故時の責任を負う制作・コンサル側だと見ている。</p>
+    </section>
+
+    <section class="pl-sec container" id="plan">
+      <h2 class="pl-h2" data-i18n="gd.38"><span>08</span>展望・プラン</h2>
+      <ul class="pl-findings">
+        <li data-i18n="gd.39"><strong>Slice 2b（次）</strong>：AgentDojo のモデル接続先を門番のプロキシに向けて、製品の実経路そのものを測る（防御をベンチマーク部品として移植すると、測る物が変わるため）。まず banking suite のスモークで実測時間と全件の見積もりを出し、直結／中継／同梱防御の3条件を並べる。tollgate-litellm と figured の同条件対決はその次。</li>
+        <li data-i18n="gd.40"><strong>Slice 2c</strong>：判定役 decider の本実装。出所で白黒つかない「中身の怪しさ」を確率で判定する。決定論で済む所は決定論のままにする。</li>
+        <li data-i18n="gd.41"><strong>Tool Forge（将来の目玉）</strong>：エージェントが自分の道具を自分で作って強化していくループ。流れは「不足した道具に気づく→部屋の中で作る→テストと試運転→門番が diff と『必要な権限の申請』を報告→人間が承認したら道具箱に登録（権限は申請された最小範囲だけ）→次回から使える」。鉄則は「<strong>道具は自分で増やせるが、権限は自分で増やせない</strong>」。モデルの重みは変わらず、道具のライブラリが育つ形の強化（Voyager 型）。</li>
+        <li data-i18n="gd.42"><strong>研究トラック</strong>：製品と並行して、世間に認められる新技術を1つ狙う。第1候補は「<strong>消去できるのに、改ざんがバレる記録</strong>」——記録ごとに鍵を持たせ、消去は鍵の破棄で実現し、鎖の検証可能性を残す方式。監査義務と GDPR の「忘れられる権利」の衝突という実需があり、問題が一文で言えて、試作と検証が個人規模で回る。未解決の部品は3つ（消すだけできて差し替えはできない権限の非対称性、消えたこと自体の証明形式、鍵を持つ者が一人の個人設定）。第2候補は出所ラベルの伝播方式、第3候補は「中身を見せずに、許可証の範囲を超えていないことだけを証明する監査」（ゼロ知識系）。認められ方の順序は、論文誌ではなく「動く実装＋再現可能なベンチ＋明確な問題定義」の公開が先で、評価は後からついてくる。</li>
+        <li data-i18n="gd.43"><strong>公開の形</strong>：製品レベルまで作って X で発表する。「価値のある技術なら、X に投稿するだけでも違う。広め方より、どんな価値のある技術・プロダクトを作るか」。F1 の開発者たちも Show HN への投稿だけで広がっている。</li>
+        <li data-i18n="gd.44"><strong>ドッグフード</strong>：最初の利用者は自分。Pi＋Inkling＋門番の部屋で「自分の Muse 的なもの」を組んで日常で使うのが Slice 1 の実地検証であり、その先ではエージェント横断メモリとの合体も候補に置く。</li>
+        <li data-i18n="gd.45"><strong>名前</strong>：Agent Guardian は仮称。同名に近い別プロジェクトが GitHub に実在するため、製品名は公開前に詰める。</li>
+      </ul>
+    </section>
+
+    <div class="container pl-end">
+      <a class="pl-back pl-back--big" href="index.html#project-agent-guardian" data-i18n="gd.00">← ポートフォリオに戻る</a>
+    </div>
+  </main>
+
+  <footer class="footer"><div class="container footer__inner"><p class="footer__note">&copy; 2026 Fusuke Yasuda</p></div></footer>
+
+  <script src="js/i18n.js"></script>
+</body>
+</html>

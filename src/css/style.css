@@ -1568,7 +1568,13 @@ button, input, textarea { font: inherit; color: inherit; }
 }
 
 .project-group__foot {
-  margin-top: var(--sp-5);
+  margin-top: var(--sp-7);
+}
+
+.project-group__foot .project-card__link {
+  margin-top: 0;
+  padding-top: 0;
+  border-top: 0;
 }
 
 .project-group__lead {
@@ -1583,12 +1589,6 @@ button, input, textarea { font: inherit; color: inherit; }
 }
 
 .project-group + .project-group {
-  margin-top: var(--sp-9);
-  padding-top: var(--sp-7);
-  border-top: var(--hairline) solid var(--line);
-}
-
-#zephyr-shelf + .project-groups {
   margin-top: var(--sp-9);
   padding-top: var(--sp-7);
   border-top: var(--hairline) solid var(--line);

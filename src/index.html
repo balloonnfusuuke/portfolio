@@ -372,6 +372,44 @@
         </div>
 
         <div class="projects zephyr-grid">
+          <article class="project-card is-visible" id="project-papan">
+            <!-- 差し替え: assets/projects/papan.png（1280×800 想定） -->
+            <div class="project-card__thumb">
+              <span class="project-card__initial" aria-hidden="true">P</span>
+            </div>
+            <div class="project-card__body">
+              <div class="project-card__head">
+                <h3 class="project-card__title">Papan</h3>
+              </div>
+              <p class="project-card__status" data-i18n="zephyrShelf.papan.status">公開中</p>
+              <div class="project-card__desc">
+                <p class="project-card__text" data-i18n="zephyrShelf.papan.text">MMU の学生向け掲示板。質問・情報共有・相方募集などを、学生メールで認証した MMU 生だけが使える場所に集約した。Zephyr の製品として公開中。</p>
+              </div>
+              <div class="project-card__links">
+                <a class="project-card__link project-card__link--ext" href="https://zephyr-ruddy-psi.vercel.app/papan" target="_blank" rel="noopener noreferrer" data-i18n="card.viewSite">サイトを見る</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="project-card is-visible" id="project-zephyr-keyring">
+            <!-- 差し替え: assets/projects/zephyr-keyring.png（1280×800 想定） -->
+            <div class="project-card__thumb">
+              <span class="project-card__initial" aria-hidden="true">Z</span>
+            </div>
+            <div class="project-card__body">
+              <div class="project-card__head">
+                <h3 class="project-card__title">Zephyr Keyring</h3>
+              </div>
+              <p class="project-card__status" data-i18n="zephyrShelf.keyring.status">公開中</p>
+              <div class="project-card__desc">
+                <p class="project-card__text" data-i18n="zephyrShelf.keyring.text">大学のメール・教材・時間割・出席を1か所に束ねるアプリ。情報を探す手間と、頭の中に抱える量を減らすために作った。データは使う人の端末の中だけに置く設計。</p>
+              </div>
+              <div class="project-card__links">
+                <a class="project-card__link project-card__link--ext" href="https://zephyr-keyring.vercel.app" target="_blank" rel="noopener noreferrer" data-i18n="card.viewSite">サイトを見る</a>
+              </div>
+            </div>
+          </article>
+
           <article class="project-card zephyr-card is-visible">
             <div class="project-card__thumb has-shots">
               <div class="zephyr-shots">
@@ -458,6 +496,10 @@
             </div>
           </article>
         </div>
+
+        <p class="project-group__foot" data-reveal>
+          <a class="project-card__link project-card__link--ext" href="https://zephyr-ruddy-psi.vercel.app/" target="_blank" rel="noopener noreferrer" data-i18n="zephyrShelf.siteLink">Zephyr のサイトを見る</a>
+        </p>
       </div>
     </section>
 
@@ -476,56 +518,6 @@
           <button class="filter" type="button" data-filter="ai" data-i18n="filter.ai">AI</button>
           <button class="filter" type="button" data-filter="tools" data-i18n="filter.tools">ツール</button>
         </div>
-
-        <section class="project-group" id="zephyr-shelf" aria-labelledby="zephyrShelfTitle">
-          <header class="project-group__head" data-reveal>
-            <h3 class="project-group__title" id="zephyrShelfTitle" data-i18n="zephyrShelf.title">Zephyr</h3>
-            <p class="project-group__lead" data-i18n="zephyrShelf.lead">
-              大学の日常の不便を解くために作っている、自分の製品レーベル。学生向けの道具を、ひとつの名前で束ねて公開している。
-            </p>
-          </header>
-          <div class="projects">
-            <article class="project-card is-visible" id="project-papan">
-              <!-- 差し替え: assets/projects/papan.png（1280×800 想定） -->
-              <div class="project-card__thumb">
-                <span class="project-card__initial" aria-hidden="true">P</span>
-              </div>
-              <div class="project-card__body">
-                <div class="project-card__head">
-                  <h4 class="project-card__title">Papan</h4>
-                </div>
-                <p class="project-card__status" data-i18n="zephyrShelf.papan.status">公開中</p>
-                <div class="project-card__desc">
-                  <p class="project-card__text" data-i18n="zephyrShelf.papan.text">MMU の学生向け掲示板。質問・情報共有・相方募集などを、学生メールで認証した MMU 生だけが使える場所に集約した。Zephyr の製品として公開中。</p>
-                </div>
-                <div class="project-card__links">
-                  <a class="project-card__link project-card__link--ext" href="https://zephyr-ruddy-psi.vercel.app/papan" target="_blank" rel="noopener noreferrer" data-i18n="card.viewSite">サイトを見る</a>
-                </div>
-              </div>
-            </article>
-            <article class="project-card is-visible" id="project-zephyr-keyring">
-              <!-- 差し替え: assets/projects/zephyr-keyring.png（1280×800 想定） -->
-              <div class="project-card__thumb">
-                <span class="project-card__initial" aria-hidden="true">Z</span>
-              </div>
-              <div class="project-card__body">
-                <div class="project-card__head">
-                  <h4 class="project-card__title">Zephyr Keyring</h4>
-                </div>
-                <p class="project-card__status" data-i18n="zephyrShelf.keyring.status">公開中</p>
-                <div class="project-card__desc">
-                  <p class="project-card__text" data-i18n="zephyrShelf.keyring.text">大学のメール・教材・時間割・出席を1か所に束ねるアプリ。情報を探す手間と、頭の中に抱える量を減らすために作った。データは使う人の端末の中だけに置く設計。</p>
-                </div>
-                <div class="project-card__links">
-                  <a class="project-card__link project-card__link--ext" href="https://zephyr-keyring.vercel.app" target="_blank" rel="noopener noreferrer" data-i18n="card.viewSite">サイトを見る</a>
-                </div>
-              </div>
-            </article>
-          </div>
-          <p class="project-group__foot" data-reveal>
-            <a class="project-card__link project-card__link--ext" href="https://zephyr-ruddy-psi.vercel.app/" target="_blank" rel="noopener noreferrer" data-i18n="zephyrShelf.siteLink">Zephyr のサイトを見る</a>
-          </p>
-        </section>
 
         <div class="project-groups" id="projectsGrid"></div>
 
@@ -611,6 +603,7 @@
                 </div>
                 <div class="project-card__links">
                   <span class="zephyr-card__note" data-i18n="zephyr.p1.nolink">プライベート運用のため、公開リンクはありません</span>
+                  <a class="project-card__link project-card__link--cta" href="hakoniwa.html" data-i18n="wip.more">開発の裏側をのぞいてみる</a>
                 </div>
               </div>
             </article>
@@ -628,6 +621,7 @@
                 </div>
                 <div class="project-card__links">
                   <span class="zephyr-card__note" data-i18n="zephyr.p3.nolink">開発中のため、公開リンクはありません</span>
+                  <a class="project-card__link project-card__link--cta" href="guardian.html" data-i18n="wip.more">開発の裏側をのぞいてみる</a>
                 </div>
               </div>
             </article>

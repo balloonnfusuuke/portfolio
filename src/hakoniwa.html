@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="ja" data-i18n-page="hk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>箱庭 Hakoniwa（稼働中・プライベート）｜安田 風介</title>
+  <meta name="description" content="箱庭 Hakoniwa：自宅サーバーで無人運用している、AI 住民の惑星シミュレーション。思想・世界の構造・住民とゲノム・世界の記録・展望の全体。">
+  <meta property="og:title" content="箱庭 Hakoniwa（稼働中・プライベート）｜安田 風介">
+  <meta property="og:description" content="ゲノムを持つ AI 住民を法のない世界に置き、秩序や技術がどう生まれるかを観察する実験。設計と、これまでの世界の記録。">
+  <meta property="og:image" content="assets/og-image.png">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='45' fill='%23fff' stroke='%231B2A4A' stroke-width='6'/%3E%3Cpath d='M16 32C36 44 64 44 84 32M16 68C36 56 64 56 84 68' fill='none' stroke='%23C9A227' stroke-width='6' stroke-dasharray='5 3'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Noto+Sans+JP:wght@400;500;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/pitchlab.css">
+  <script>
+    (function () {
+      var lang = "ja";
+      try {
+        var saved = window.localStorage.getItem("fy-lang");
+        if (saved === "ja" || saved === "en") { lang = saved; }
+        else {
+          var list = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || "ja"];
+          lang = /^ja\b/i.test(String(list[0] || "")) ? "ja" : "en";
+        }
+      } catch (e) { /* noop */ }
+      window.__lang = lang;
+      document.documentElement.lang = lang;
+    })();
+  </script>
+</head>
+<body class="pl">
+  <header class="pl-top">
+    <div class="container pl-top__inner">
+      <a class="pl-back" href="index.html#project-hakoniwa" data-i18n="hk.00">← ポートフォリオに戻る</a>
+      <div class="pl-top__right">
+        <div class="lang-switch" role="group" aria-label="表示言語 / Language">
+          <button class="lang-switch__btn" type="button" data-lang="ja" lang="ja" aria-label="日本語で表示">JA</button>
+          <span class="lang-switch__sep" aria-hidden="true">/</span>
+          <button class="lang-switch__btn" type="button" data-lang="en" lang="en" aria-label="View in English">EN</button>
+        </div>
+        <span class="pl-top__mark">FY</span>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="pl-hero">
+      <div class="container">
+        <p class="section__eyebrow" data-i18n="hk.01">Projects / 稼働中・プライベート</p>
+        <h1 class="pl-hero__title">箱庭 Hakoniwa</h1>
+        <p class="pl-hero__lead" data-i18n="hk.02">自宅サーバーで無人運用している、AI 住民の惑星シミュレーション。ゲノムを持つ住民を法のない世界に置き、秩序や技術がどう生まれるかを観察する実験。</p>
+        <ul class="pl-facts">
+          <li data-i18n="hk.03"><span>状態</span>稼働中（プライベート運用・公開リンクなし）</li>
+          <li data-i18n="hk.04"><span>現在の世界</span>第2の世界 eden（2026年12月6日創世）</li>
+        </ul>
+      </div>
+    </section>
+
+    <nav class="pl-toc container" aria-label="このページの目次" data-i18n-attr="aria-label=hk.tocLabel" data-i18n="hk.05">
+      <a href="#what">これは何か</a><a href="#principles">思想・原則</a><a href="#world">世界の構造</a><a href="#residents">住民とゲノム</a><a href="#body">体と生活</a><a href="#food">食べ物と技術</a><a href="#culture">情報と文化の物理</a><a href="#limits">頭脳の限界</a><a href="#tools">観察の道具</a><a href="#record">世界の記録</a><a href="#plan">展望・プラン</a>
+    </nav>
+
+    <section class="pl-sec container" id="what">
+      <h2 class="pl-h2" data-i18n="hk.06"><span>01</span>これは何か</h2>
+      <p data-i18n="hk.07">Surface サーバーの上に惑星を1個作り、ゲノムを持つ AI 住民を法のない状態でポンと置き、秩序・文化・技術が自発的に発生するかを観察する実験。作った本人は神＝観察者で、社会の結果には一切介入しない（直せるのは物理のバグだけ）。朝の年代記（世界の出来事の新聞）が、日常生活との接点になる。</p>
+    </section>
+
+    <section class="pl-sec container" id="principles">
+      <h2 class="pl-h2" data-i18n="hk.08"><span>02</span>思想・原則</h2>
+      <ul class="pl-findings">
+        <li data-i18n="hk.09"><strong>神は介入しない</strong>：社会の結果には一切手を入れない。スナップショット（世界のバックアップ）はバグ対策専用で、結果の巻き戻しには使わない。全滅しても、それは「水に届かなかった文明」という完結した結果として残す。</li>
+        <li data-i18n="hk.10"><strong>創世と凍結の原則</strong>：ルールやバランスの調整は、その世界の創世前に終える。創世後に設計を変えるのは「神の調整」であり、その世界の歴史を汚すため行わない。創世後に許されるのは「実装が設計書とズレている」バグの修正だけ。設計書自体の変更は新しい世界にのみ適用し、凍結時点の設計書がその世界の憲法になる。</li>
+        <li data-i18n="hk.11"><strong>可能性の原則</strong>：「彼らに可能性だけを、できるだけ現実世界と同じくらい渡して発展させたい」。農業・政治・貨幣のような営み自体は与えない。与えるのは現実と同じだけの可能性——体の行動、素材、物の性質の層まで。何が生まれるかは住民が決める。</li>
+        <li data-i18n="hk.12"><strong>要素として置く原則</strong>：新しい要素は、住民に「仕組み・機能・使い方」として見せず、物と現象としてだけ置く。月は暦のためにあるのではなく、ただ在って満ち欠けする。意味と用途は住民が自分で作る。</li>
+        <li data-i18n="hk.13"><strong>結果は物理が決める（決定性）</strong>：住民（モデル）が決めるのは意図だけ。製造・狩猟・争い・研究の成否と品質は、エンジンが固定のルールとシード付き乱数で計算する。モデルの文章で結果をごまかすことはできない。同じ種（シード）からは同じ歴史が再生される。これが世界の記録や約束が意味を持つ基盤になる。</li>
+        <li data-i18n="hk.14"><strong>人口上限は置かない</strong>：代わりに「世界の思考の総量は有限」という物理にする。人口が増えると1人あたりの行動頻度が下がり、全員の人生がゆっくりになる（この宇宙の光速のような定数で、頭脳の差し替えで値自体は上げられる）。出生は決して禁止されず、抑制は食料の環境収容力と時間の希釈から発生する。</li>
+        <li data-i18n="hk.15"><strong>創世の痕跡は消さない</strong>：世界の端、親なき第一世代、物理の規則性は、住民が観測可能なまま残す。いつか神の存在を解き明かす者が現れる可能性を、仕様として残す。</li>
+      </ul>
+    </section>
+
+    <section class="pl-sec container" id="world">
+      <h2 class="pl-h2" data-i18n="hk.16"><span>03</span>世界の構造</h2>
+      <ul class="pl-findings">
+        <li data-i18n="hk.17"><strong>層構造</strong>：宇宙（太陽・月・星空・惑う星・隕石）／惑星（地形・気候・災害）／生態系／住民／技術（後付け層）／年代記。</li>
+        <li data-i18n="hk.18"><strong>惑星は地球と同スケール</strong>（円周 約40,000km、複数の大陸と海洋）。詳細タイルは1マス≒徒歩1時間≒4km で、地域に入った時に初めて実体化する。開始大陸はオーストラリア級。詳細なシミュレーションは生命と活動のある地域だけに回し、遠方の大陸は気候だけが粗く進む（誰かが辿り着いたら目覚める）。惑星の大部分は、地球史の大半がそうだったように、誰にも見られないまま存在し続ける。</li>
+        <li data-i18n="hk.19"><strong>気候</strong>は地域ごとに計算する：緯度（気温の基礎）、標高、海からの距離、山脈の雨影、季節変動。気温×降水量から9種のバイオーム（熱帯雨林・サバンナ・砂漠・ステップ・温帯林・針葉樹林・ツンドラ・氷原・高山）が決まり、バイオームごとに固有の生物と資源を持つ。資源は場所に紐づいて再生／枯渇し、乱獲すれば絶滅する（不可逆）。災害（洪水・干ばつ・火災・地震・噴火・疫病）は気候と地質の確率分布の裾から自動発生する。神の罰ではない。頻度は「数世代に1回、記憶に残る規模」が目安。</li>
+        <li data-i18n="hk.20"><strong>初期配置</strong>：創始者は12人、全員が単独でバラバラの場所に生まれる（集団スタートにしない）。山脈・砂漠・海峡などの障壁で区切られた3地域に4人ずつ。地域の中では数日の移動で出会えるが、地域間は準備と技術が要る難所。狙いは時間差——まず地域ごとに社会ができ、文化（地名・習慣・神話）とゲノム（隔離された繁殖プールでの性質の偏り）が分化してから、誰かの遠征で文化接触が起きる。障壁は「越えられない壁」ではなく「季節と準備で越えられる難所」。創始者は18〜35歳にばらけた成人で、初期エネルギーに余裕を持たせ、出会う前に孤独死する事故を防ぐ。記憶は「ある日、ここにいた」から始まる（創世の痕跡として意図的に残す）。</li>
+      </ul>
+    </section>
+
+    <section class="pl-sec container" id="residents">
+      <h2 class="pl-h2" data-i18n="hk.21"><span>04</span>住民とゲノム</h2>
+      <ul class="pl-findings">
+        <li data-i18n="hk.22"><strong>ゲノムは17軸の連続ベクトル</strong>（各 0.0–1.0）。効かせ方は2層。文章層：極端な値だけを強い言葉で人格文に翻訳する（中間の値は書かない。人間が自覚するのも尖った部分だけ）。物理層：<strong>全ての軸に、世界の仕組みとして効く仕事を最低1つ持たせる</strong>（文章の味付けだけで終わる軸はゲノムに入れない）。</li>
+        <li data-i18n="hk.23">軸の効き方の例：知性→思考の深さ・研究の進む速さと到達できる難易度・記憶圧縮の質（代償に思考は余分にエネルギーを食う）。好奇心→研究や探索を始めるかどうか（知性と掛け算で発明が生まれる。好奇心だけ高い者は調べて死に、ノートが子孫の資産になる）。創造性→製造の品質のばらつき（稀に傑作が生まれる）。社交性→交易と共同作業の効率（船のような大物は複数人の共同作業でないと作れない＝社交性が産業のインフラになる）。共感性→看病の効果と子育ての成功率。表現欲→記録や作品が他人に写され保存される確率（思想や技術の広がり方を左右する）。リスク志向→未検証の食物を試すかどうか（中毒と発見は表裏）。</li>
+        <li data-i18n="hk.24"><strong>分業の必然</strong>：採集・製造・研究・交易で必要な性質が全部違うため、誰も全てに長けない。特化と交換が合理的になる＝経済の種。良い道具が良い道具を生む複利もかかる。</li>
+        <li data-i18n="hk.25"><strong>繁殖と継承</strong>：子は両親から軸ごとに交叉継承＋数本に変異（稀に大きな変異）。一人で作る出芽は高コスト、二人で組むと安い＝社交への選択圧。親のメモと道具の一部を子が受け継ぐ。生涯の出来事で軸が少し動く（痛い目を見た個体の警戒心が上がる等）＝先天の気質×後天の人生の二重構造。技能（製造・狩猟など）は先天とは別の後天の数値で、練習で伸び、使わなければ衰える（師弟関係と職人の家系の基盤）。</li>
+        <li data-i18n="hk.26"><strong>小さな遺伝子プールの圧力</strong>：近親の子は健康・性質に欠損が出やすい（近親交配の負荷）。病気を生き延びた個体はその病気への抵抗を持つ（免疫の記憶）。地域ごとの病気プールと免疫の差が、初の文化接触に疫病の衝撃（コロンブス交換の再現）をもたらしうる。</li>
+        <li data-i18n="hk.27">実験条件として、全住民が同一ベースモデルなので、個体差は全て「遺伝と育ち」から来る。</li>
+      </ul>
+    </section>
+
+    <section class="pl-sec container" id="body">
+      <h2 class="pl-h2" data-i18n="hk.28"><span>05</span>体と生活</h2>
+      <ul class="pl-findings">
+        <li data-i18n="hk.29"><strong>欲求</strong>：空腹と渇き（水は別に要る＝川と水場が地理の中心になる）、疲労（休息しないと能力が落ち、眠っている間は無防備＝見張りという仕事が生まれる）、体温（寒冷地では衣服・住居・火が生存条件になる＝技術への圧力）。</li>
+        <li data-i18n="hk.30"><strong>感覚と知覚</strong>：住民が受け取る観測は体で決まる。視界は地形・天候・暗さで変わり（夜は火が視界を延ばす）、知覚は真実そのものではない——遠い・暗い・感覚が低いと誤認が混ざる（人影だと思ったら切り株）。嘘や噂より前に、見間違いが世界に入る。</li>
+        <li data-i18n="hk.31"><strong>部位と怪我</strong>：怪我は部位に付く（脚→移動低下、手→製造低下、目→感覚低下）。回復は時間×頑健さ×看病（他者の共感性）×薬。</li>
+        <li data-i18n="hk.32"><strong>成長と老化</strong>：出生時に隠れた寿命（合計55〜90年）を持ち、晩年は能力が落ち、最後は老衰で死ぬ。子は小さく無力に生まれ、年数で育つ（誰かが養わなければならない依存の構造）。幼少期の栄養が成体の頑健さの発現値を左右する（遺伝子は範囲を決め、育ちがその中の点を決める）。</li>
+        <li data-i18n="hk.33"><strong>睡眠と記憶</strong>：記憶には容量上限があり、要約＝忘却が発生する。睡眠中にその日の記録が長期記憶へ要約・固定され、寝不足は判断力と知覚を実際に落とす。感情（悲嘆・恐怖・高揚）は数値としては持たず、記憶と体験の記録として刻まれ、それを読んだ本人の判断と行動を変える（身内の死の翌日に、同じ顔では働けない）。</li>
+        <li data-i18n="hk.34"><strong>危害は物理的に可能</strong>：窃盗、欺瞞、エネルギー強奪（殺害に相当）まで、設計側は禁止しない。犯罪が可能でなければ、対策も秩序も生まれないため。死因（餓死・渇死・病死・怪我・老衰・他者によるもの等）は正確に記録され、年代記の訃報になる。</li>
+      </ul>
+    </section>
+
+    <section class="pl-sec container" id="food">
+      <h2 class="pl-h2" data-i18n="hk.35"><span>06</span>食べ物と技術</h2>
+      <ul class="pl-findings">
+        <li data-i18n="hk.36"><strong>食べ物は世界の動脈</strong>：種類ごとに性質値（栄養量、腐りやすさ、重さ、味の系統、水分率、タンパク質の消化コスト）を持つ物として在庫管理される。回復アイテムではない。食べると水分も回復する（現実では摂取水分の2〜3割は食事から）が、飲水が最大の回復手段であることは変わらない。</li>
+        <li data-i18n="hk.37"><strong>季節の波と保存の連鎖</strong>：実の季節や魚の遡上で供給が波打つ。食料は時間で腐る（生魚は早く、干し肉は遅い）。保存技術（干す・燻す・塩漬け・発酵）が生まれると、備蓄→冬越し→定住→交易の余剰までがつながる。調理すると病原・寄生虫のリスクが消え消化効率が上がり、生食は安いが危険という分岐がある。</li>
+        <li data-i18n="hk.38"><strong>毒と試食者</strong>：毒のある種が混ざっている。毒性はエンジンだけが知り、知識は試した者の記録でしか伝わらない（最初の試食者はリスクを取る）。栄養はカロリーだけでは足りず、多様性が欠けると欠乏症になる。塩は必須栄養素であり、産地が偏り、保存にも効くため、交易品と通貨の原型の第一候補。</li>
+        <li data-i18n="hk.39"><strong>発酵と酒</strong>：発酵は保存技術であると同時に酒を生む。酩酊は判断を変える状態であり、依存性のある物質は労働と交易を歪める歴史的な力になる。</li>
+        <li data-i18n="hk.40"><strong>自由発明（憲法改正第1号）</strong>：発見は固定レシピのカタログではない。素材（性質値を持つ）×操作（物理の動詞）の組み合わせから、エンジンが性質計算で結果を決める。作った物の名前と説明は、作った住民自身が付け、そのまま記録される。神の希望は「決まったものが作れること」より「住民が自分たち独自の何かを作れること」。</li>
+        <li data-i18n="hk.41"><strong>物理の天井は20世紀初頭まで</strong>：火の温度段階（焚き火＜炭火＜炉＋送風）、金属（鉱石・銅・鉄、精錬・鋳造・鍛造）、回転と乗り物、動力（水車・風車・蒸気）、電気（電池・回路・電信・モーター）、内燃機関、飛行（揚力と動力の釣り合いを物理が判定）までが、可能性として実装済み。届くかどうかは住民次第。</li>
+        <li data-i18n="hk.42"><strong>水の現実化</strong>：水体ごとに塩分を持ち、海水を飲むと水分は回復せずかえって減る。淡水化は蒸留でのみ可能（塩水を煮ても塩は取れない——物理の正直さ）。山裾には湧き水、高地から水体へ川が流れ、容器で水を運べる。井戸や水路のような水のインフラも、掘る行為の積み重ねから生まれる。</li>
+      </ul>
+    </section>
+
+    <section class="pl-sec container" id="culture">
+      <h2 class="pl-h2" data-i18n="hk.43"><span>07</span>情報と文化の物理</h2>
+      <ul class="pl-findings">
+        <li data-i18n="hk.44"><strong>通信は現実と同じ</strong>：対面（同じ場所にいる時だけ話せる）＋書き置き（その場所に残るメモや看板）。ニュースは歩く速度でしか広がらない。遠方の死も発見も、旅人か手紙が運ぶまで誰も知らない。</li>
+        <li data-i18n="hk.45"><strong>評判は他人の記憶の中にしかない</strong>：世界共通の評判パラメータは存在しない。知らない相手には無名であり、悪名も善行も、覚えている者がいなくなれば消える。</li>
+        <li data-i18n="hk.46"><strong>記録は間違っていることがある</strong>：住民のメモ・台帳・レシピの内容は、エンジンが真実を保証しない。誤認と嘘がそのまま残って子孫を誤らせ、詐欺と「検証する技術」の土壌になる。足跡・灰・壊れた道具は、その場に残って時間で薄れる「読める過去」——追跡・犯行の推測・考古学がこの仕組みから出る。</li>
+        <li data-i18n="hk.47"><strong>伝承の変異</strong>：話は語り直すたびに少し変わる。何度も伝われば、出来事と神話は別物になる（神話の生成エンジン）。地名は住民が付け、神の地図は住民の命名で埋まっていく。</li>
+        <li data-i18n="hk.48"><strong>言語</strong>：住民は日本語を先天的に持って生まれる（言語そのものの発生は原理的に再現できない。彼らにとって言語は神から与えられた能力）。代わりに方言・造語・文体の分化は本物にする：子は親と地域のテキストから言葉を学び、エンジンは住民の造語を正規化・修正せず、そのまま保存する。</li>
+        <li data-i18n="hk.49"><strong>合意形成のコスト</strong>：集まる・話し合う・決めるは全て行動を消費する。政治には物理的な時間コストがある。</li>
+      </ul>
+    </section>
+
+    <section class="pl-sec container" id="limits">
+      <h2 class="pl-h2" data-i18n="hk.50"><span>08</span>頭脳の正直な限界（監査済み）</h2>
+      <p data-i18n="hk.51">住民の頭脳は学習済みのモデルのため、現実とのズレを自覚した上で運用している。</p>
+      <ul class="pl-findings">
+        <li data-i18n="hk.52"><strong>知識の漏れ</strong>：技術の「発想」自体は全員が最初から知っている（水車・帆船・発酵・冶金・農法）。縛れるのは手を動かす進捗だけ。医学・衛生の概念（煮沸・手洗い・壊血病の防ぎ方）も漏れているため、疾病の物理は効いても、行動が先回りする。</li>
+        <li data-i18n="hk.53"><strong>現代の倫理観が初期値</strong>：人権・平等・「殺人は悪」という21世紀の道徳が全員の土台にある。重みから剥がすことはできないが、効きは設計で弱められる（観測文から道徳の抽象語を抜く、文化の継承で子の文脈が地元化する）。前提の正確な表現は「現代人の心から始まるが、現代人の心のまま終わるとは限らない」。</li>
+        <li data-i18n="hk.54"><strong>神話はリミックスから</strong>：神・魂・来世の語彙があるため、神話はゼロからではなく人類の宗教のリミックスとして発生しやすい。科学概念の足場（地球は丸い、遺伝の概念）もタダで入っている。創世の痕跡と合わさると、賢い住民が世界の正体にかなり正確に辿り着きうる。</li>
+        <li data-i18n="hk.55"><strong>全員の声が同じ</strong>：1モデルなので、推論の癖・語彙・失敗パターンが全住民で相関する。性格文で表面は分かれても、深い思考様式は全員が同じ師匠に育った兄弟のようになる。</li>
+      </ul>
+    </section>
+
+    <section class="pl-sec container" id="tools">
+      <h2 class="pl-h2" data-i18n="hk.56"><span>09</span>観察の道具</h2>
+      <ul class="pl-findings">
+        <li data-i18n="hk.57"><strong>神のダッシュボード（v2）</strong>：設計の軸は「読む」より「見る」。一画面に詰め込まずタブで分け、既定は「眺める画面」。空と光の演出、世界の新聞、種の図鑑、世界記録の殿堂、名場面アルバム——いずれも実データに基づき、捏造はしない。遺産の棚には住民の書き置きや作品と、重要アイテムの伝記（作った人→受け継いだ人→今どこ）が並ぶ。ダッシュボードは読み取り専用で、社会に介入するボタンは存在しない（操作できるのは物理レベルのみ）。</li>
+        <li data-i18n="hk.58"><strong>見張り</strong>：死・出生・発明・初めての出会いなど、節目の出来事だけを神に知らせる仕組みを回している。通常の進行は報告しない。</li>
+        <li data-i18n="hk.59"><strong>実行環境</strong>：自宅の Surface Laptop Go（Ubuntu、メモリ8GB、Tailscale 経由）で無人稼働。同時生成は1モデルだけ、住民は時分割で起床する。頭脳はローカル LLM（Qwen3.5 の 4B が日常、9B が夜間）。世界データと頭脳は分離してあり、将来の賢いモデルへ差し替えて同じ惑星を継続できる。</li>
+      </ul>
+    </section>
+
+    <section class="pl-sec container" id="record">
+      <h2 class="pl-h2" data-i18n="hk.60"><span>10</span>世界の記録</h2>
+      <ul class="pl-findings">
+        <li data-i18n="hk.61"><strong>第1の世界 prime（サンプル）</strong>：12人全員が水に届かず、tick 96 で全員が渇死した。出会い・出生・発見はゼロ。「水に届かなかった文明」として完結。ただし無駄ではなかった——食事から水分を取れること、失敗しても週を失わないこと（拒否の再設計）、呼び出し失敗で世界が止まらないこと、という物理の修正は、全て prime の死から生まれた。prime は実験場として設計変更も受け入れるサンプル世界と位置づけ直され、役目を終えて削除された。</li>
+        <li data-i18n="hk.62"><strong>第2の世界 eden（本番、2026年12月6日創世）</strong>：創始者12人、陸地24.1%、大陸16、湧き水45か所。火起こし、石器、籠、縄、石斧などが住民自身の発明として生まれ、白い粉（塩硝）の発見もあった。書き置き（この世界で最初の「書く」行為）は創世の初日に生まれている。最初の死者は tick 17、最も孤立した場所にいた Mae（衰弱死）。2026年12月現在は第1年の秋、11人が生存中。誰かと誰かが出会う「初対面」は、まだ起きていない。</li>
+      </ul>
+    </section>
+
+    <section class="pl-sec container" id="plan">
+      <h2 class="pl-h2" data-i18n="hk.63"><span>11</span>展望・プラン</h2>
+      <ul class="pl-findings">
+        <li data-i18n="hk.64"><strong>長期に無人で回し続ける</strong>のが本筋。道具→備蓄→定住→役割分担→交易→制度という段階が、与えずに生まれるかを見届ける。朝の年代記が日々の接点。</li>
+        <li data-i18n="hk.65"><strong>文化接触</strong>：地域ごとに文化とゲノムが分化した後、誰かの遠征で起きるはずの出来事。言葉・習慣・神話の衝突と、病気のプールの衝突（疫病の衝撃）が同時に来る、年代記最大の事件候補。</li>
+        <li data-i18n="hk.66"><strong>新大陸と船</strong>：海は技術なしでは越えられない壁。他の大陸はデータ上存在するが住民には未知のまま。船の発明と新大陸の発見は、何世代も先の大事件として残る。</li>
+        <li data-i18n="hk.67"><strong>「初物」の追跡</strong>：初の所有の主張（「これは俺のものだ」）、初のルール文と他者の遵守、初の子、初の天文記録、初の「神」仮説、災害の語り直し（神話化）——年代記で追い続ける観察対象として決めてある。</li>
+        <li data-i18n="hk.68"><strong>世界の系譜</strong>：世界が完結するたびに文明の記録が残り、次の世界と比べられる系譜を作る。設計の変更は新しい世界にだけ適用されるため、世界ごとに「違う物理・違う初期条件でどうなったか」の比較ができる。</li>
+        <li data-i18n="hk.69"><strong>頭脳の世代差し替え（将来枠）</strong>：世界は脳より長生きする設計。将来は、その世界の文章（年代記・記録）で育てた頭脳（LoRA）へ世代ごとに差し替えることで、「この世界の文化で育った心」に近づけていく構想がある。</li>
+        <li data-i18n="hk.70"><strong>技術層（将来枠）</strong>：住民がファイルを作り、世界の檻の中でコードを実行し、ページを持つ層。道具とサイトはファイルとして残り、子孫が発掘・再利用する（Voyager のスキルライブラリ方式）。</li>
+      </ul>
+    </section>
+
+    <div class="container pl-end">
+      <a class="pl-back pl-back--big" href="index.html#project-hakoniwa" data-i18n="hk.00">← ポートフォリオに戻る</a>
+    </div>
+  </main>
+
+  <footer class="footer"><div class="container footer__inner"><p class="footer__note">&copy; 2026 Fusuke Yasuda</p></div></footer>
+
+  <script src="js/i18n.js"></script>
+</body>
+</html>
