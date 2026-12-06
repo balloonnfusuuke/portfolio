@@ -261,8 +261,8 @@
             </h3>
 
             <p data-reveal data-i18n="about.p1">
-              大阪出身。ニュージーランドの高校を卒業し、2026年10月からはマレーシアの
-              Multimedia University でコンピュータサイエンスを学びます。
+              大阪出身。ニュージーランドの高校を卒業し、2026年10月からマレーシアの
+              Multimedia University でコンピュータサイエンスを学んでいます。
             </p>
             <p data-reveal data-i18n="about.p2">
               独立リーグ球団「和歌山ウェイブス」で球団初のインターンとして広報を担当し、現場の課題に直接ふれたことをきっかけに、
@@ -477,6 +477,56 @@
           <button class="filter" type="button" data-filter="tools" data-i18n="filter.tools">ツール</button>
         </div>
 
+        <section class="project-group" id="zephyr-shelf" aria-labelledby="zephyrShelfTitle">
+          <header class="project-group__head" data-reveal>
+            <h3 class="project-group__title" id="zephyrShelfTitle" data-i18n="zephyrShelf.title">Zephyr</h3>
+            <p class="project-group__lead" data-i18n="zephyrShelf.lead">
+              大学の日常の不便を解くために作っている、自分の製品レーベル。学生向けの道具を、ひとつの名前で束ねて公開している。
+            </p>
+          </header>
+          <div class="projects">
+            <article class="project-card is-visible" id="project-papan">
+              <!-- 差し替え: assets/projects/papan.png（1280×800 想定） -->
+              <div class="project-card__thumb">
+                <span class="project-card__initial" aria-hidden="true">P</span>
+              </div>
+              <div class="project-card__body">
+                <div class="project-card__head">
+                  <h4 class="project-card__title">Papan</h4>
+                </div>
+                <p class="project-card__status" data-i18n="zephyrShelf.papan.status">公開中</p>
+                <div class="project-card__desc">
+                  <p class="project-card__text" data-i18n="zephyrShelf.papan.text">MMU の学生向け掲示板。質問・情報共有・相方募集などを、学生メールで認証した MMU 生だけが使える場所に集約した。Zephyr の製品として公開中。</p>
+                </div>
+                <div class="project-card__links">
+                  <a class="project-card__link project-card__link--ext" href="https://zephyr-ruddy-psi.vercel.app/papan" target="_blank" rel="noopener noreferrer" data-i18n="card.viewSite">サイトを見る</a>
+                </div>
+              </div>
+            </article>
+            <article class="project-card is-visible" id="project-zephyr-keyring">
+              <!-- 差し替え: assets/projects/zephyr-keyring.png（1280×800 想定） -->
+              <div class="project-card__thumb">
+                <span class="project-card__initial" aria-hidden="true">Z</span>
+              </div>
+              <div class="project-card__body">
+                <div class="project-card__head">
+                  <h4 class="project-card__title">Zephyr Keyring</h4>
+                </div>
+                <p class="project-card__status" data-i18n="zephyrShelf.keyring.status">公開中</p>
+                <div class="project-card__desc">
+                  <p class="project-card__text" data-i18n="zephyrShelf.keyring.text">大学のメール・教材・時間割・出席を1か所に束ねるアプリ。情報を探す手間と、頭の中に抱える量を減らすために作った。データは使う人の端末の中だけに置く設計。</p>
+                </div>
+                <div class="project-card__links">
+                  <a class="project-card__link project-card__link--ext" href="https://zephyr-keyring.vercel.app" target="_blank" rel="noopener noreferrer" data-i18n="card.viewSite">サイトを見る</a>
+                </div>
+              </div>
+            </article>
+          </div>
+          <p class="project-group__foot" data-reveal>
+            <a class="project-card__link project-card__link--ext" href="https://zephyr-ruddy-psi.vercel.app/" target="_blank" rel="noopener noreferrer" data-i18n="zephyrShelf.siteLink">Zephyr のサイトを見る</a>
+          </p>
+        </section>
+
         <div class="project-groups" id="projectsGrid"></div>
 
         <!-- 作成中（PitchLab）: フィルターの対象外。完成した作品の下に置く -->
@@ -540,6 +590,45 @@
                 </div>
                 <ul class="project-card__tags"><li>OpenVINO</li><li>Qwen3.8-27B</li><li>Python</li><li>FastAPI</li><li>Obsidian</li></ul>
                 <div class="project-card__links"><a class="project-card__link project-card__link--cta" href="localsecretary.html" data-i18n="wip.more">開発の裏側をのぞいてみる</a></div>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section class="project-group" aria-label="その他のプロジェクト">
+          <div class="projects">
+            <article class="project-card is-visible" id="project-hakoniwa">
+              <div class="project-card__thumb">
+                <span class="project-card__initial" aria-hidden="true">箱</span>
+              </div>
+              <div class="project-card__body">
+                <div class="project-card__head">
+                  <h4 class="project-card__title">箱庭 Hakoniwa</h4>
+                </div>
+                <p class="project-card__status" data-i18n="extra.hakoniwa.status">稼働中 · プライベート</p>
+                <div class="project-card__desc">
+                  <p class="project-card__text" data-i18n="extra.hakoniwa.text">自宅サーバーで無人運用している、AI 住民の惑星シミュレーション。ゲノムを持つ住民を法のない世界に置き、秩序や技術がどう生まれるかを観察する実験。</p>
+                </div>
+                <div class="project-card__links">
+                  <span class="zephyr-card__note" data-i18n="zephyr.p1.nolink">プライベート運用のため、公開リンクはありません</span>
+                </div>
+              </div>
+            </article>
+            <article class="project-card is-visible" id="project-agent-guardian">
+              <div class="project-card__thumb">
+                <span class="project-card__initial" aria-hidden="true">A</span>
+              </div>
+              <div class="project-card__body">
+                <div class="project-card__head">
+                  <h4 class="project-card__title">Agent Guardian</h4>
+                </div>
+                <p class="project-card__status" data-i18n="extra.guardian.status">開発中</p>
+                <div class="project-card__desc">
+                  <p class="project-card__text" data-i18n="extra.guardian.text">AI エージェントの作業を記録し、出所を追い、危ない操作を関門で止めて、巻き戻せるようにする道具。無人でエージェントを回すための安全装置として開発中。</p>
+                </div>
+                <div class="project-card__links">
+                  <span class="zephyr-card__note" data-i18n="zephyr.p3.nolink">開発中のため、公開リンクはありません</span>
+                </div>
               </div>
             </article>
           </div>
