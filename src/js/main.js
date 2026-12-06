@@ -335,7 +335,7 @@ const OPENING = {
     $$(".project-card__thumb", grid).forEach(setupPromo);
   }
 
-  /* 更新履歴から #project-xxx で来たとき、カードは JS で描画したあとにしか無い。
+  /* 外部のリンクなどから #project-xxx で来たとき、カードは JS で描画したあとにしか無い。
      さらに画像・フォント・説明文の折りたたみで高さが変わるので、
      落ち着いたタイミングでもう一度合わせる。 */
   function scrollToProjectHash() {
@@ -1379,7 +1379,6 @@ const OPENING = {
     setupZephyrPromo();
     renderExperience();
     setupContrib();
-    if (window.UPDATES) UPDATES.mount($("#updatesList"), 5);
     scrollToProjectHash();
 
     stampStagger();       // 並ぶ要素は少しずつ時差で
