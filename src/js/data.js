@@ -55,22 +55,6 @@ const SKILLS = [
    status はカード上部に出る短い状況メモ（試作・デモデータなど。誇張しない表現で）。 */
 const PROJECTS = [
   {
-    id: "campusrun",
-    title: "CampusRun",
-    promo: "campusrun", // assets/promo/campusrun.mp4（紹介動画・2:13・音声あり）・campusrun-loop.mp4（ホバー用）・campusrun-poster.jpg
-    promoModal: true, // 長い・音声ありの紹介動画は、カード内ではなくモーダル（全画面に近い表示・音声オン・コントロール付き）で再生
-    promoDuration: "2:13", // ボタンに出す長さ
-    featured: true, // グループ内で横長の先頭カードにする
-    status: "公開中 · MMU学生限定",
-    categories: ["tools"],
-    image: "assets/projects/campusrun.png", // 紹介動画のワンシーン（依頼者とランナーの2画面）
-    description:
-      "MMU サイバージャヤの学生どうしで「おつかい」を頼み合える依頼ボード。品物・お店・チップを投稿すると、承認された学生ランナーがキャンパス内を徒歩で届けます。ログインはメールのリンクで、進捗はリアルタイムで共有されます。",
-    tags: ["Next.js", "TypeScript", "Supabase"],
-    live: "https://campusrun-eight.vercel.app",
-    github: "https://github.com/balloonnfusuuke/campusrun-ai",
-  },
-  {
     id: "abbs",
     title: "ABBS",
     promo: "abbs", // assets/promo/abbs.mp4（紹介動画）・abbs-loop.mp4（ホバー用）・abbs-poster.jpg
@@ -222,12 +206,6 @@ const PROJECTS = [
    titles は PROJECTS の title と対応。ここに書いた順で表示します。
    フラットに並べず、完成度と中身のまとまりで分けています。               */
 const PROJECT_GROUPS = [
-  {
-    id: "campus",
-    title: "キャンパスで動いているもの",
-    lead: "MMU の学生生活のために作ったアプリです。仕様・決済・配達の追跡・E2Eテストまで入れた依頼ボード。",
-    titles: ["CampusRun"],
-  },
   {
     id: "baseball",
     title: "野球の現場",

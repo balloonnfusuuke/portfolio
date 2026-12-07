@@ -103,6 +103,9 @@ var I18N = (function () {
     "zephyrShelf.siteLink": "View the Zephyr site",
     "zephyrShelf.papan.status": "Public",
     "zephyrShelf.papan.text": "A bulletin board for MMU students. Questions, sharing, and partner searches live in one place—only for MMU students verified with a student email. Live as a Zephyr product.",
+    "zephyrShelf.campusrun.alt": "Screenshot of CampusRun",
+    "zephyrShelf.campusrun.status": "Live · MMU students only",
+    "zephyrShelf.campusrun.text": "Built for student life at MMU: CampusRun is an errand board with a full spec, payments, delivery tracking, and end-to-end tests.",
     "zephyrShelf.keyring.status": "Public",
     "zephyrShelf.keyring.text": "An app that brings university email, course materials, timetables, and attendance into one place. Built to cut search time and mental load. Data stays only on the user's device.",
     "extra.hakoniwa.status": "Running · private",
@@ -501,10 +504,6 @@ var I18N = (function () {
     ],
     // PROJECTS は title で対応づけ
     PROJECTS: {
-      "CampusRun": {
-        status: "Live · MMU students only",
-        description: "A student-to-student errand board for MMU Cyberjaya. Post what you need, where to buy it, and a tip, and an approved student runner delivers it on foot across campus. Sign-in is by email link, and order status updates in real time.",
-      },
       "ABBS": {
         status: "Prototype · Live on the web",
         description: "A scouting dashboard that connects Asian baseball players with Japan's independent leagues, with player-data visualization and team management.",
@@ -552,10 +551,6 @@ var I18N = (function () {
       },
     },
     PROJECT_GROUPS: [
-      {
-        title: "Running on campus",
-        lead: "Apps built for student life at MMU: an errand board with a spec, payments, delivery tracking, and end-to-end tests.",
-      },
       {
         title: "On the baseball field",
         lead: "Tools that started with my internship at the Wakayama Waves: stats, strategy, pitching, and scouting.",
