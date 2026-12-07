@@ -3091,14 +3091,42 @@ html[lang="en"] .about__id-en { font-family: var(--font-body); font-size: 0.9375
    画像の左右に余白が入っている分だけ、見た目の中心をわずかに補正します。 */
 .zephyr-brand {
   display: flex;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
+  gap: clamp(var(--sp-5), 3vw, var(--sp-7));
   margin-bottom: var(--sp-9);
   padding: clamp(var(--sp-6), 4vw, var(--sp-9)) var(--sp-6);
   background: var(--card);
   border: var(--hairline) solid var(--line);
   border-radius: var(--radius-md);
   box-shadow: var(--shadow-sm);
+}
+
+.zephyr-cta__btn {
+  background: var(--zephyr);
+  border-color: var(--zephyr);
+  color: #fff;
+  font-size: var(--fs-base);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  padding: 16px 36px;
+  box-shadow: 0 4px 18px rgba(29, 91, 255, 0.28);
+}
+
+.zephyr-cta__btn::after {
+  content: "↗";
+  margin-left: 0.35em;
+  font-size: 0.95em;
+}
+
+.zephyr-cta__btn:hover,
+.zephyr-cta__btn:focus-visible {
+  background: #174dde;
+  border-color: #174dde;
+  color: #fff;
+  transform: translateY(-2px);
+  box-shadow: 0 10px 28px rgba(29, 91, 255, 0.38);
 }
 
 .zephyr-brand__logo {
