@@ -3091,10 +3091,8 @@ html[lang="en"] .about__id-en { font-family: var(--font-body); font-size: 0.9375
    画像の左右に余白が入っている分だけ、見た目の中心をわずかに補正します。 */
 .zephyr-brand {
   display: flex;
-  flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: clamp(var(--sp-5), 3vw, var(--sp-7));
   margin-bottom: var(--sp-9);
   padding: clamp(var(--sp-6), 4vw, var(--sp-9)) var(--sp-6);
   background: var(--card);
@@ -3204,6 +3202,29 @@ html[lang="en"] .about__id-en { font-family: var(--font-body); font-size: 0.9375
   font-size: var(--fs-sm);
   letter-spacing: 0.04em;
   color: var(--ink-mute);
+}
+
+.zephyr-vision {
+  max-width: 40em;
+  margin-top: var(--sp-9);
+}
+
+.zephyr-vision .project-group__lead + .project-group__lead {
+  margin-top: var(--sp-4);
+}
+
+.zephyr-vision__foot {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--sp-5);
+  margin-top: var(--sp-7);
+}
+
+.zephyr-vision__foot .project-card__link {
+  margin-top: 0;
+  padding-top: 0;
+  border-top: 0;
 }
 
 @media (max-width: 480px) {
