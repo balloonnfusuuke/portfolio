@@ -101,7 +101,7 @@ var I18N = (function () {
     "zephyr.p3.text": "A foundation that helps universities onboard new students. The knowledge base and the way information reaches students are in development.",
     "zephyr.p3.nolink": "In development, so there is no public link yet",
     "zephyrShelf.siteLink": "View the Zephyr site",
-    "zephyrShelf.papan.alt": "Screenshot of Papan",
+    "zephyrShelf.papan.alt": "Thumbnail for the Papan promo video",
     "zephyrShelf.papan.status": "Public",
     "zephyrShelf.papan.text": "A bulletin board for MMU students. Questions, sharing, and partner searches live in one place—only for MMU students verified with a student email. Live as a Zephyr product.",
     "zephyrShelf.campusrun.alt": "Screenshot of CampusRun",
