@@ -116,6 +116,7 @@ var I18N = (function () {
     "zephyrShelf.keyring.status": "Live · MMU students only",
     "zephyrShelf.keyring.text": "An app that brings university email, course materials, timetables, and attendance into one place. Built to cut search time and mental load. Data stays only on the user's device.",
     "extra.hakoniwa.status": "Running · private",
+    "extra.hakoniwa.alt": "Hakoniwa God\u2019s Window dashboard: world map, live log, and chronicle highlights",
     "extra.hakoniwa.text": "An AI-inhabitant planet simulation on a home server, running unattended. Residents with genomes are placed in a world without laws—an experiment in how order and technology emerge.",
     "extra.guardian.status": "In development",
     "extra.guardian.text": "A tool that logs AI agent work, traces provenance, blocks risky actions at gates, and supports rollback. In development as a safety layer for running agents unattended.",
