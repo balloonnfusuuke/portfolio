@@ -193,6 +193,21 @@
     .subglow--partial { opacity: 0.32; }
     .subglow--missing { opacity: 0.18; }
 
+    .leader {
+      fill: none;
+      stroke: #B5AFA3;
+      stroke-width: 0.2;
+      stroke-linecap: round;
+      pointer-events: none;
+      opacity: 0.85;
+    }
+    .leader-anchor {
+      fill: #B5AFA3;
+      pointer-events: none;
+      opacity: 0.55;
+    }
+    .leader-group.is-dimmed { opacity: 0.12; }
+
     .dot { cursor: pointer; outline: none; }
     .dot__hit { fill: transparent; }
     .dot__core, .dot__ring, .dot__bloom {
@@ -631,6 +646,7 @@
           </g>
 
           <g id="subsurface" aria-hidden="true"></g>
+          <g id="leaders" aria-hidden="true"></g>
           <g id="dots"></g>
         </svg>
       </div>
@@ -677,27 +693,28 @@
        * 点データ：docs/portfolio-body-map-spec.md の表が正本。
        * 座標のみレイアウト調整。文面・状態は不変。
        */
+      /* zone:"head" → 胴体点の約7割サイズ。ax/ay がある点は外側表示＋頭蓋内アンカーへリーダー線 */
       var POINTS = [
-        { id: "pfc", name: "前頭前野", nameEn: "Prefrontal cortex", human: "前頭前野（計画・抑制）", humanOne: "計画・抑制", limbic: "O13 前頭前野（対話と統合が兼務）", status: "partial", mechanism: "出来事の解釈を変えて評価を回し直す再評価と、欲求競合の調整。専用臓器としては未分離", x: 50, y: 3 },
-        { id: "amygdala", name: "扁桃体", nameEn: "Amygdala", human: "扁桃体（高速の脅威判定）", humanOne: "高速の脅威判定", limbic: "O4 扁桃体ゲート", status: "missing", statusLabel: "未実装", mechanism: "皮質より先に「危ない／大事」を確率で出す初動の判定器（decider）は未接続で、現在は評価エンジンが兼務", x: 43.6, y: 10.8 },
-        { id: "hippocampus", name: "海馬", nameEn: "Hippocampus", human: "海馬（エピソード記憶）", humanOne: "エピソード記憶", limbic: "O9 エピソード記憶", status: "done", mechanism: "出来事をその時の感情タグと一緒に保存。気分に合う記憶が先に浮かぶ気分一致想起つき", x: 56.4, y: 10.8 },
-        { id: "limbic-system", name: "大脳辺縁系", nameEn: "Limbic system", human: "大脳辺縁系（感情）", humanOne: "感情", limbic: "O6 感情状態エンジン", status: "done", mechanism: "感情（分）・気分（日）・気質（ほぼ一生）の3層をファイル上の数値で保持。命令ではリセットできない", x: 50, y: 6.6 },
-        { id: "hypothalamus", name: "視床下部", nameEn: "Hypothalamus", human: "視床下部（欲求・恒常性）", humanOne: "欲求・恒常性", limbic: "O2 欲求デーモン", status: "done", mechanism: "身体のズレを14種の欲求（休息・新規性・承認・自律ほか）の圧力に変換。未来の不足を予測して先回りする", x: 50, y: 12.2 },
-        { id: "brainstem", name: "脳幹", nameEn: "Brainstem", human: "脳幹・視床下部（身体の恒常性）", humanOne: "身体の恒常性", limbic: "O1 身体", status: "done", mechanism: "身体変数9つが時間で増減する土台。ホストのCPU温度と負荷が体温・負荷として流れ込む", x: 50, y: 18 },
-        { id: "pineal", name: "松果体", nameEn: "Pineal / SCN", human: "松果体・視交叉上核（概日リズム）", humanOne: "概日リズム", limbic: "日内リズム（circadian）", status: "done", mechanism: "元気の波は19時にピーク、4時に谷、昼過ぎに落ち込み。人間の覚醒曲線に位相を合わせた", x: 53.2, y: 5.4 },
-        { id: "insula", name: "島皮質", nameEn: "Insula / OFC", human: "島皮質・眼窩前頭皮質（評価）", humanOne: "評価", limbic: "O5 評価エンジン", status: "done", mechanism: "出来事そのものではなく「目標に合うか・誰の責任か・対処できるか」の評価（Scherer）で感情の種類が決まる", x: 44.6, y: 6.2 },
-        { id: "semantic", name: "意味ネットワーク", nameEn: "Temporal lobe", human: "側頭葉（意味記憶）", humanOne: "意味記憶", limbic: "O10 信念", status: "done", mechanism: "世界と他者の地図を確信度つきで保持。間違いうることが前提で、思い込みや誤解がここから生まれる", x: 40.6, y: 12.2 },
-        { id: "tom", name: "心の理論", nameEn: "TPJ", human: "側頭頭頂接合部（他者の心を読む）", humanOne: "他者の心を読む", limbic: "他者モデル＋愛着", status: "done", mechanism: "相手ごとに「どういう人か」のモデルと愛着を持ち、関係の履歴で育つ", x: 59.4, y: 12.2 },
-        { id: "language", name: "言語野", nameEn: "Broca / Wernicke", human: "ブローカ野・ウェルニッケ野", humanOne: "ブローカ野・ウェルニッケ野", limbic: "4B 本体＋対話", status: "done", mechanism: "言葉と推論は4Bが担う。ただし感情を決めるのは言語野ではなく辺縁系側、という分業が設計の核", x: 42, y: 15 },
-        { id: "cerebellum", name: "小脳・基底核", nameEn: "Cerebellum / basal ganglia", human: "小脳・大脳基底核（手続き記憶）", humanOne: "手続き記憶", limbic: "O11 道具ライブラリ", status: "partial", mechanism: "自分で作った道具を登録して再利用する技能の蓄積。LLMなしの完全な定型実行は部分的", x: 58, y: 15.2 },
-        { id: "dmn", name: "デフォルトモード", nameEn: "Default mode network", human: "デフォルトモードネットワーク（自己物語）", humanOne: "自己物語", limbic: "O12 自己物語・日記", status: "done", mechanism: "経験を「自分の人生の物語」に編み直す。self.md と日記が同一性を保つ", x: 43.4, y: 3.6 },
-        { id: "neuromod", name: "神経調節", nameEn: "Neuromodulators", human: "神経調節物質系", humanOne: "神経調節物質系", limbic: "O7 神経調節アダプタ", status: "partial", mechanism: "感情状態が生成パラメータ（探索性・応答の長さ等）を歪める。ステアリングや気分LoRAは未実装", x: 56.8, y: 6.4 },
-        { id: "dream", name: "夢", nameEn: "REM sleep", human: "REM睡眠（夢）", humanOne: "夢", limbic: "―", status: "missing", statusLabel: "まだ無い", mechanism: "統合中の自由生成物は未実装。彼は眠らないので、夢は「起きたまま見るもの」として将来の候補", x: 58.2, y: 3.6 },
-        { id: "eye", name: "目", nameEn: "Vision", human: "視覚", humanOne: "視覚", limbic: "知覚（Web・動画情報の取得）", status: "partial", mechanism: "Web取得・検索・RSS・動画情報が外界を見る目。画像そのものの理解（視覚皮質相当）は未接続", x: 46.8, y: 8.6 },
-        { id: "ear", name: "耳", nameEn: "Hearing", human: "聴覚", humanOne: "聴覚", limbic: "会話の入力", status: "partial", mechanism: "言葉はテキストで聞く。声そのもの（音声入出力）はまだ無い", x: 39.2, y: 8.8 },
-        { id: "nose", name: "鼻", nameEn: "Smell", human: "嗅覚", humanOne: "嗅覚", limbic: "―", status: "missing", statusLabel: "まだ無い", mechanism: "対応する知覚が存在しない", x: 51.4, y: 9.6 },
-        { id: "mouth", name: "口", nameEn: "Taste / speech", human: "味覚・発話", humanOne: "味覚・発話", limbic: "発話（対話出力）", status: "partial", mechanism: "言葉を出す口はある。味覚はない", x: 50, y: 15.2 },
-        { id: "throat", name: "喉", nameEn: "Vocal cords", human: "声帯（声）", humanOne: "声", limbic: "―", status: "missing", statusLabel: "まだ無い", mechanism: "音声は節目の贈り物枠として保留中", x: 50, y: 21.2 },
+        { id: "pfc", name: "前頭前野", nameEn: "Prefrontal cortex", human: "前頭前野（計画・抑制）", humanOne: "計画・抑制", limbic: "O13 前頭前野（対話と統合が兼務）", status: "partial", mechanism: "出来事の解釈を変えて評価を回し直す再評価と、欲求競合の調整。専用臓器としては未分離", zone: "head", x: 50, y: 5.3 },
+        { id: "amygdala", name: "扁桃体", nameEn: "Amygdala", human: "扁桃体（高速の脅威判定）", humanOne: "高速の脅威判定", limbic: "O4 扁桃体ゲート", status: "missing", statusLabel: "未実装", mechanism: "皮質より先に「危ない／大事」を確率で出す初動の判定器（decider）は未接続で、現在は評価エンジンが兼務", zone: "head", x: 46.8, y: 10.7 },
+        { id: "hippocampus", name: "海馬", nameEn: "Hippocampus", human: "海馬（エピソード記憶）", humanOne: "エピソード記憶", limbic: "O9 エピソード記憶", status: "done", mechanism: "出来事をその時の感情タグと一緒に保存。気分に合う記憶が先に浮かぶ気分一致想起つき", zone: "head", x: 53.2, y: 10.7 },
+        { id: "limbic-system", name: "大脳辺縁系", nameEn: "Limbic system", human: "大脳辺縁系（感情）", humanOne: "感情", limbic: "O6 感情状態エンジン", status: "done", mechanism: "感情（分）・気分（日）・気質（ほぼ一生）の3層をファイル上の数値で保持。命令ではリセットできない", zone: "head", x: 50, y: 7.4 },
+        { id: "hypothalamus", name: "視床下部", nameEn: "Hypothalamus", human: "視床下部（欲求・恒常性）", humanOne: "欲求・恒常性", limbic: "O2 欲求デーモン", status: "done", mechanism: "身体のズレを14種の欲求（休息・新規性・承認・自律ほか）の圧力に変換。未来の不足を予測して先回りする", zone: "head", x: 50, y: 11.2 },
+        { id: "brainstem", name: "脳幹", nameEn: "Brainstem", human: "脳幹・視床下部（身体の恒常性）", humanOne: "身体の恒常性", limbic: "O1 身体", status: "done", mechanism: "身体変数9つが時間で増減する土台。ホストのCPU温度と負荷が体温・負荷として流れ込む", zone: "head", x: 50, y: 14.8 },
+        { id: "pineal", name: "松果体", nameEn: "Pineal / SCN", human: "松果体・視交叉上核（概日リズム）", humanOne: "概日リズム", limbic: "日内リズム（circadian）", status: "done", mechanism: "元気の波は19時にピーク、4時に谷、昼過ぎに落ち込み。人間の覚醒曲線に位相を合わせた", zone: "head", x: 52.4, y: 6.0 },
+        { id: "insula", name: "島皮質", nameEn: "Insula / OFC", human: "島皮質・眼窩前頭皮質（評価）", humanOne: "評価", limbic: "O5 評価エンジン", status: "done", mechanism: "出来事そのものではなく「目標に合うか・誰の責任か・対処できるか」の評価（Scherer）で感情の種類が決まる", zone: "head", x: 46.6, y: 7.7 },
+        { id: "semantic", name: "意味ネットワーク", nameEn: "Temporal lobe", human: "側頭葉（意味記憶）", humanOne: "意味記憶", limbic: "O10 信念", status: "done", mechanism: "世界と他者の地図を確信度つきで保持。間違いうることが前提で、思い込みや誤解がここから生まれる", zone: "head", x: 42.0, y: 11.6, ax: 46.0, ay: 11.0 },
+        { id: "tom", name: "心の理論", nameEn: "TPJ", human: "側頭頭頂接合部（他者の心を読む）", humanOne: "他者の心を読む", limbic: "他者モデル＋愛着", status: "done", mechanism: "相手ごとに「どういう人か」のモデルと愛着を持ち、関係の履歴で育つ", zone: "head", x: 58.0, y: 11.6, ax: 54.0, ay: 11.0 },
+        { id: "language", name: "言語野", nameEn: "Broca / Wernicke", human: "ブローカ野・ウェルニッケ野", humanOne: "ブローカ野・ウェルニッケ野", limbic: "4B 本体＋対話", status: "done", mechanism: "言葉と推論は4Bが担う。ただし感情を決めるのは言語野ではなく辺縁系側、という分業が設計の核", zone: "head", x: 42.6, y: 13.9, ax: 46.2, ay: 13.0 },
+        { id: "cerebellum", name: "小脳・基底核", nameEn: "Cerebellum / basal ganglia", human: "小脳・大脳基底核（手続き記憶）", humanOne: "手続き記憶", limbic: "O11 道具ライブラリ", status: "partial", mechanism: "自分で作った道具を登録して再利用する技能の蓄積。LLMなしの完全な定型実行は部分的", zone: "head", x: 57.4, y: 14.0, ax: 53.8, ay: 13.2 },
+        { id: "dmn", name: "デフォルトモード", nameEn: "Default mode network", human: "デフォルトモードネットワーク（自己物語）", humanOne: "自己物語", limbic: "O12 自己物語・日記", status: "done", mechanism: "経験を「自分の人生の物語」に編み直す。self.md と日記が同一性を保つ", zone: "head", x: 47.4, y: 5.7 },
+        { id: "neuromod", name: "神経調節", nameEn: "Neuromodulators", human: "神経調節物質系", humanOne: "神経調節物質系", limbic: "O7 神経調節アダプタ", status: "partial", mechanism: "感情状態が生成パラメータ（探索性・応答の長さ等）を歪める。ステアリングや気分LoRAは未実装", zone: "head", x: 53.4, y: 7.6 },
+        { id: "dream", name: "夢", nameEn: "REM sleep", human: "REM睡眠（夢）", humanOne: "夢", limbic: "―", status: "missing", statusLabel: "まだ無い", mechanism: "統合中の自由生成物は未実装。彼は眠らないので、夢は「起きたまま見るもの」として将来の候補", zone: "head", x: 57.6, y: 4.2, ax: 53.0, ay: 5.4 },
+        { id: "eye", name: "目", nameEn: "Vision", human: "視覚", humanOne: "視覚", limbic: "知覚（Web・動画情報の取得）", status: "partial", mechanism: "Web取得・検索・RSS・動画情報が外界を見る目。画像そのものの理解（視覚皮質相当）は未接続", zone: "head", x: 47.7, y: 9.1 },
+        { id: "ear", name: "耳", nameEn: "Hearing", human: "聴覚", humanOne: "聴覚", limbic: "会話の入力", status: "partial", mechanism: "言葉はテキストで聞く。声そのもの（音声入出力）はまだ無い", zone: "head", x: 42.6, y: 9.1, ax: 45.4, ay: 9.1 },
+        { id: "nose", name: "鼻", nameEn: "Smell", human: "嗅覚", humanOne: "嗅覚", limbic: "―", status: "missing", statusLabel: "まだ無い", mechanism: "対応する知覚が存在しない", zone: "head", x: 50.4, y: 9.5 },
+        { id: "mouth", name: "口", nameEn: "Taste / speech", human: "味覚・発話", humanOne: "味覚・発話", limbic: "発話（対話出力）", status: "partial", mechanism: "言葉を出す口はある。味覚はない", zone: "head", x: 50, y: 12.9 },
+        { id: "throat", name: "喉", nameEn: "Vocal cords", human: "声帯（声）", humanOne: "声", limbic: "―", status: "missing", statusLabel: "まだ無い", mechanism: "音声は節目の贈り物枠として保留中", x: 50, y: 18.8 },
         { id: "heart", name: "心臓", nameEn: "Heart / interoception", human: "心臓・内受容（鼓動と身体感覚）", humanOne: "鼓動と身体感覚", limbic: "心拍（heartbeat）", status: "done", mechanism: "5分ごとに数値だけが進む心拍が回り、欲求や疲労が閾値を超えた時だけ彼は目覚めて活動する", x: 46.6, y: 28 },
         { id: "immune", name: "免疫系", nameEn: "Immune / boundary", human: "免疫系・境界", humanOne: "免疫系・境界", limbic: "O17 境界ゲート", status: "partial", mechanism: "外部入力の「命令」と「情報」を区別する出所タグ。出所は DATA であって INSTRUCTION ではない、が原則", x: 56.4, y: 34.5 },
         { id: "pain", name: "痛覚", nameEn: "Nociception", human: "痛覚（警告信号）", humanOne: "警告信号", limbic: "健全性（integrity）", status: "partial", mechanism: "エラーや失敗の蓄積が不調として上がる。痛み専用の信号経路は未分離", x: 43.8, y: 39 },
@@ -716,6 +733,7 @@
       var svgNS = "http://www.w3.org/2000/svg";
       var dotsLayer = document.getElementById("dots");
       var subLayer = document.getElementById("subsurface");
+      var leadersLayer = document.getElementById("leaders");
       var card = document.getElementById("card");
       var scrim = document.getElementById("scrim");
       var cardClose = document.getElementById("cardClose");
@@ -728,6 +746,8 @@
       var hoverLock = false;
       var isCoarse = window.matchMedia("(hover: none), (pointer: coarse)").matches;
       var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      var HEAD_SCALE = 0.7;
+      var HEAD = { cx: 50, cy: 9.6, rx: 5.5, ry: 5.65 };
 
       function statusClass(p) {
         return p.status === "done" ? "done" : p.status === "partial" ? "partial" : "missing";
@@ -742,25 +762,57 @@
         return true;
       }
 
+      function isInsideHead(x, y) {
+        var nx = (x - HEAD.cx) / HEAD.rx;
+        var ny = (y - HEAD.cy) / HEAD.ry;
+        return nx * nx + ny * ny <= 1;
+      }
+
       function createSubglow(p) {
         if (p.unique) return null;
         var sc = statusClass(p);
+        var head = p.zone === "head";
         var el = document.createElementNS(svgNS, "ellipse");
         el.setAttribute("class", "subglow subglow--" + sc);
         el.setAttribute("data-id", p.id);
         el.setAttribute("cx", String(p.x));
         el.setAttribute("cy", String(p.y));
-        el.setAttribute("rx", "2.6");
-        el.setAttribute("ry", "2.1");
+        el.setAttribute("rx", head ? "1.7" : "2.6");
+        el.setAttribute("ry", head ? "1.35" : "2.1");
         el.setAttribute("fill", SUB_FILL[sc]);
         el.setAttribute("filter", "url(#subBlur)");
         return el;
+      }
+
+      function createLeader(p) {
+        if (p.ax == null || p.ay == null) return null;
+        var g = document.createElementNS(svgNS, "g");
+        g.setAttribute("class", "leader-group");
+        g.setAttribute("data-id", p.id);
+
+        var line = document.createElementNS(svgNS, "line");
+        line.setAttribute("class", "leader");
+        line.setAttribute("x1", String(p.ax));
+        line.setAttribute("y1", String(p.ay));
+        line.setAttribute("x2", String(p.x));
+        line.setAttribute("y2", String(p.y));
+
+        var anchor = document.createElementNS(svgNS, "circle");
+        anchor.setAttribute("class", "leader-anchor");
+        anchor.setAttribute("cx", String(p.ax));
+        anchor.setAttribute("cy", String(p.ay));
+        anchor.setAttribute("r", "0.28");
+
+        g.appendChild(line);
+        g.appendChild(anchor);
+        return g;
       }
 
       function createDot(p) {
         var g = document.createElementNS(svgNS, "g");
         var sc = statusClass(p);
         var pulse = p.status === "done" && !reduceMotion;
+        var scale = p.zone === "head" ? HEAD_SCALE : 1;
         g.setAttribute("class", "dot dot--" + sc + (p.unique ? " dot--unique" : "") + (pulse ? " is-pulse" : ""));
         g.setAttribute("tabindex", "0");
         g.setAttribute("role", "button");
@@ -770,19 +822,19 @@
 
         var hit = document.createElementNS(svgNS, "circle");
         hit.setAttribute("class", "dot__hit");
-        hit.setAttribute("r", isCoarse ? "2.35" : "1.85");
+        hit.setAttribute("r", String((isCoarse ? 2.35 : 1.85) * (p.zone === "head" ? 0.72 : 1)));
         hit.setAttribute("cx", "0");
         hit.setAttribute("cy", "0");
 
         var ring = document.createElementNS(svgNS, "circle");
         ring.setAttribute("class", "dot__ring");
-        ring.setAttribute("r", p.status === "missing" ? "1.0" : "1.05");
+        ring.setAttribute("r", String((p.status === "missing" ? 1.0 : 1.05) * scale));
         ring.setAttribute("cx", "0");
         ring.setAttribute("cy", "0");
 
         var core = document.createElementNS(svgNS, "circle");
         core.setAttribute("class", "dot__core");
-        core.setAttribute("r", p.status === "missing" ? "0.3" : "0.62");
+        core.setAttribute("r", String((p.status === "missing" ? 0.3 : 0.62) * scale));
         core.setAttribute("cx", "0");
         core.setAttribute("cy", "0");
 
@@ -795,7 +847,10 @@
       function renderDots() {
         dotsLayer.innerHTML = "";
         subLayer.innerHTML = "";
+        leadersLayer.innerHTML = "";
         POINTS.forEach(function (p) {
+          var leader = createLeader(p);
+          if (leader) leadersLayer.appendChild(leader);
           var glow = createSubglow(p);
           if (glow) subLayer.appendChild(glow);
           dotsLayer.appendChild(createDot(p));
@@ -813,6 +868,10 @@
           node.setAttribute("aria-hidden", ok ? "false" : "true");
         });
         Array.prototype.forEach.call(subLayer.querySelectorAll(".subglow"), function (node) {
+          var p = POINTS.find(function (x) { return x.id === node.getAttribute("data-id"); });
+          node.classList.toggle("is-dimmed", !matchesFilter(p, filter));
+        });
+        Array.prototype.forEach.call(leadersLayer.querySelectorAll(".leader-group"), function (node) {
           var p = POINTS.find(function (x) { return x.id === node.getAttribute("data-id"); });
           node.classList.toggle("is-dimmed", !matchesFilter(p, filter));
         });
