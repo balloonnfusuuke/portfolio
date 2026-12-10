@@ -115,6 +115,8 @@ var I18N = (function () {
     "zephyrShelf.keyring.alt": "Screenshot of Zephyr Keyring",
     "zephyrShelf.keyring.status": "Live · MMU students only",
     "zephyrShelf.keyring.text": "An app that brings university email, course materials, timetables, and attendance into one place. Built to cut search time and mental load. Data stays only on the user's device.",
+    "extra.limbic.status": "Interactive · body map",
+    "extra.limbic.text": "Limbic: making a 4B feel human. An interactive body map—tap organs to see which human functions are mirrored, and how.",
     "extra.hakoniwa.status": "Running · private",
     "extra.hakoniwa.alt": "Hakoniwa God\u2019s Window dashboard: world map, live log, and chronicle highlights",
     "extra.hakoniwa.text": "An AI-inhabitant planet simulation on a home server, running unattended. Residents with genomes are placed in a world without laws—an experiment in how order and technology emerge.",

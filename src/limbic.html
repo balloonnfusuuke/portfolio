@@ -1,0 +1,1303 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Limbic Body Map — 4Bを人間にする</title>
+  <meta name="description" content="人間のどの機能を、Limbic がどういう仕組みで再現しているか。臓器の点にホバー／タップして読むインタラクティブ人体マップ。">
+  <meta name="theme-color" content="#070b14">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='45' fill='%23070b14' stroke='%2356e0ff' stroke-width='6'/%3E%3Ccircle cx='50' cy='42' r='10' fill='none' stroke='%2356e0ff' stroke-width='3'/%3E%3C/svg%3E">
+  <style>
+    :root {
+      --bg0: #05070e;
+      --bg1: #0a1220;
+      --bg2: #101a2e;
+      --ink: #e8eef8;
+      --muted: #8b9bb4;
+      --line: rgba(140, 170, 210, 0.28);
+      --body-stroke: rgba(170, 200, 235, 0.55);
+      --body-fill: rgba(90, 130, 180, 0.06);
+      --cyan: #56e0ff;
+      --cyan-dim: rgba(86, 224, 255, 0.45);
+      --amber: #f0b14a;
+      --amber-dim: rgba(240, 177, 74, 0.4);
+      --ghost: #7a8499;
+      --magenta: #e86ad8;
+      --magenta-dim: rgba(232, 106, 216, 0.45);
+      --panel: rgba(10, 16, 28, 0.82);
+      --panel-border: rgba(140, 180, 230, 0.22);
+      --font-ui: "Yu Gothic UI", "Hiragino Sans", "Hiragino Kaku Gothic ProN", Meiryo, sans-serif;
+      --font-display: "Yu Mincho", "Hiragino Mincho ProN", "MS PMincho", Georgia, serif;
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      height: 100%;
+      background: var(--bg0);
+      color: var(--ink);
+      font-family: var(--font-ui);
+      -webkit-font-smoothing: antialiased;
+    }
+    body {
+      min-height: 100dvh;
+      overflow: hidden;
+      background:
+        radial-gradient(ellipse 80% 55% at 50% 18%, rgba(40, 90, 160, 0.22), transparent 60%),
+        radial-gradient(ellipse 60% 50% at 70% 80%, rgba(90, 40, 120, 0.12), transparent 55%),
+        linear-gradient(180deg, var(--bg1) 0%, var(--bg0) 55%, #03050a 100%);
+    }
+    a { color: var(--cyan); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    button { font: inherit; color: inherit; }
+
+    .app {
+      position: relative;
+      width: 100%;
+      height: 100dvh;
+      display: grid;
+      grid-template-rows: auto 1fr auto;
+      overflow: hidden;
+    }
+
+    /* —— Top chrome —— */
+    .top {
+      position: relative;
+      z-index: 5;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.75rem;
+      padding: 0.85rem 1rem 0.55rem;
+      pointer-events: none;
+    }
+    .top > * { pointer-events: auto; }
+    .top__row {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+    .brand {
+      max-width: min(34rem, 100%);
+    }
+    .back {
+      display: inline-block;
+      font-size: 0.75rem;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+      margin-bottom: 0.35rem;
+    }
+    .brand h1 {
+      margin: 0;
+      font-family: var(--font-display);
+      font-weight: 600;
+      font-size: clamp(1.15rem, 2.6vw, 1.65rem);
+      letter-spacing: 0.02em;
+      line-height: 1.25;
+    }
+    .brand h1 span {
+      color: var(--cyan);
+      font-weight: 500;
+    }
+    .brand p {
+      margin: 0.35rem 0 0;
+      color: var(--muted);
+      font-size: 0.82rem;
+      line-height: 1.55;
+      max-width: 36em;
+    }
+
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.55rem 0.9rem;
+      align-items: center;
+      padding: 0.45rem 0.7rem;
+      border: 1px solid var(--panel-border);
+      background: var(--panel);
+      backdrop-filter: blur(10px);
+      border-radius: 0.55rem;
+      font-size: 0.72rem;
+      color: var(--muted);
+    }
+    .legend__item {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      white-space: nowrap;
+    }
+    .swatch {
+      width: 0.65rem;
+      height: 0.65rem;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+    .swatch--done {
+      background: var(--cyan);
+      box-shadow: 0 0 8px var(--cyan);
+    }
+    .swatch--partial {
+      background: var(--amber);
+      box-shadow: 0 0 6px var(--amber-dim);
+      opacity: 0.75;
+    }
+    .swatch--missing {
+      background: transparent;
+      border: 1.5px dashed var(--ghost);
+      box-shadow: none;
+    }
+    .swatch--unique {
+      background: var(--magenta);
+      box-shadow: 0 0 8px var(--magenta);
+    }
+
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+    }
+    .filter {
+      appearance: none;
+      border: 1px solid var(--panel-border);
+      background: rgba(8, 14, 26, 0.72);
+      color: var(--muted);
+      border-radius: 999px;
+      padding: 0.38rem 0.78rem;
+      font-size: 0.72rem;
+      letter-spacing: 0.02em;
+      cursor: pointer;
+      transition: background 0.15s, color 0.15s, border-color 0.15s, box-shadow 0.15s;
+    }
+    .filter:hover { color: var(--ink); border-color: rgba(160, 200, 240, 0.4); }
+    .filter:focus-visible {
+      outline: 2px solid var(--cyan);
+      outline-offset: 2px;
+    }
+    .filter.is-active {
+      color: var(--ink);
+      border-color: rgba(86, 224, 255, 0.55);
+      background: rgba(30, 70, 110, 0.45);
+      box-shadow: 0 0 0 1px rgba(86, 224, 255, 0.15), 0 0 18px rgba(86, 224, 255, 0.12);
+    }
+
+    /* —— Stage / body —— */
+    .stage {
+      position: relative;
+      min-height: 0;
+      display: grid;
+      place-items: center;
+      padding: 0 0.5rem;
+    }
+    .stage__frame {
+      position: relative;
+      width: min(100%, 520px);
+      height: 100%;
+      max-height: 100%;
+      aspect-ratio: 100 / 148;
+      max-width: min(100%, calc((100dvh - 11.5rem) * 100 / 148));
+    }
+    .body-svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+      overflow: visible;
+      touch-action: manipulation;
+    }
+    .body-glow {
+      fill: url(#bodyWash);
+      opacity: 0.9;
+    }
+    .body-outline {
+      fill: none;
+      stroke: var(--body-stroke);
+      stroke-width: 0.55;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      filter: drop-shadow(0 0 2px rgba(120, 180, 255, 0.25));
+    }
+    .body-inner {
+      fill: none;
+      stroke: rgba(150, 185, 225, 0.22);
+      stroke-width: 0.35;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    .orbit {
+      fill: none;
+      stroke: rgba(232, 106, 216, 0.18);
+      stroke-width: 0.3;
+      stroke-dasharray: 1.2 1.4;
+    }
+
+    .dot {
+      cursor: pointer;
+      outline: none;
+    }
+    .dot__ring {
+      fill: none;
+      stroke-width: 0.45;
+      opacity: 0.9;
+      pointer-events: none;
+    }
+    .dot__core {
+      pointer-events: none;
+    }
+    .dot__hit {
+      fill: transparent;
+      stroke: none;
+    }
+    .dot:focus-visible .dot__ring {
+      stroke-width: 0.7;
+    }
+
+    .dot--done .dot__core {
+      fill: var(--cyan);
+      filter: drop-shadow(0 0 2.2px var(--cyan)) drop-shadow(0 0 5px var(--cyan-dim));
+    }
+    .dot--done .dot__ring {
+      stroke: var(--cyan-dim);
+    }
+    .dot--done.is-pulse .dot__core {
+      animation: pulseCore 2.4s ease-in-out infinite;
+    }
+    .dot--done.is-pulse .dot__ring {
+      animation: pulseRing 2.4s ease-in-out infinite;
+    }
+
+    .dot--partial .dot__core {
+      fill: var(--amber);
+      opacity: 0.72;
+      filter: drop-shadow(0 0 1.6px var(--amber-dim));
+    }
+    .dot--partial .dot__ring {
+      stroke: var(--amber-dim);
+      opacity: 0.7;
+    }
+
+    .dot--missing .dot__core {
+      fill: transparent;
+    }
+    .dot--missing .dot__ring {
+      stroke: var(--ghost);
+      stroke-dasharray: 0.7 0.55;
+      opacity: 0.85;
+    }
+
+    .dot--unique.dot--done .dot__core {
+      fill: var(--magenta);
+      filter: drop-shadow(0 0 2.2px var(--magenta)) drop-shadow(0 0 5px var(--magenta-dim));
+    }
+    .dot--unique.dot--done .dot__ring {
+      stroke: var(--magenta-dim);
+    }
+    .dot--unique.dot--partial .dot__core {
+      fill: var(--magenta);
+      opacity: 0.55;
+      filter: drop-shadow(0 0 1.6px var(--magenta-dim));
+    }
+    .dot--unique.dot--partial .dot__ring {
+      stroke: var(--magenta-dim);
+      opacity: 0.65;
+    }
+
+    .dot.is-dimmed {
+      opacity: 0.12;
+      pointer-events: none;
+    }
+    .dot.is-active .dot__ring {
+      stroke-width: 0.75;
+      opacity: 1;
+    }
+
+    @keyframes pulseCore {
+      0%, 100% { opacity: 0.85; transform: scale(1); }
+      50% { opacity: 1; transform: scale(1.18); }
+    }
+    @keyframes pulseRing {
+      0%, 100% { opacity: 0.35; transform: scale(1); }
+      50% { opacity: 0.95; transform: scale(1.55); }
+    }
+    .dot__core, .dot__ring {
+      transform-box: fill-box;
+      transform-origin: center;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .dot--done.is-pulse .dot__core,
+      .dot--done.is-pulse .dot__ring { animation: none; }
+    }
+
+    /* —— Detail card (desktop floating / mobile sheet) —— */
+    .card {
+      position: absolute;
+      z-index: 8;
+      width: min(22rem, calc(100vw - 1.5rem));
+      padding: 1rem 1.05rem 1.05rem;
+      border-radius: 0.85rem;
+      border: 1px solid var(--panel-border);
+      background: linear-gradient(165deg, rgba(14, 22, 40, 0.96), rgba(8, 12, 22, 0.96));
+      box-shadow:
+        0 18px 50px rgba(0, 0, 0, 0.45),
+        0 0 0 1px rgba(86, 224, 255, 0.05),
+        inset 0 1px 0 rgba(255, 255, 255, 0.04);
+      backdrop-filter: blur(14px);
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(6px);
+      transition: opacity 0.16s ease, transform 0.16s ease, visibility 0.16s;
+      pointer-events: none;
+    }
+    .card.is-open {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+      pointer-events: auto;
+    }
+    .card__close {
+      position: absolute;
+      top: 0.55rem;
+      right: 0.55rem;
+      width: 1.7rem;
+      height: 1.7rem;
+      border: 0;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--muted);
+      cursor: pointer;
+      line-height: 1;
+    }
+    .card__close:hover { color: var(--ink); background: rgba(255, 255, 255, 0.1); }
+    .card__close:focus-visible { outline: 2px solid var(--cyan); }
+    .card__kicker {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      flex-wrap: wrap;
+      margin: 0 1.5rem 0.45rem 0;
+      font-size: 0.68rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.28rem;
+      padding: 0.15rem 0.5rem;
+      border-radius: 999px;
+      font-size: 0.68rem;
+      letter-spacing: 0.02em;
+      text-transform: none;
+      border: 1px solid transparent;
+    }
+    .badge--done {
+      color: #b8f6ff;
+      background: rgba(86, 224, 255, 0.12);
+      border-color: rgba(86, 224, 255, 0.35);
+    }
+    .badge--partial {
+      color: #ffe0a8;
+      background: rgba(240, 177, 74, 0.12);
+      border-color: rgba(240, 177, 74, 0.35);
+    }
+    .badge--missing {
+      color: #c5cbd8;
+      background: rgba(122, 132, 153, 0.12);
+      border-color: rgba(122, 132, 153, 0.4);
+    }
+    .badge--unique {
+      color: #f7c5f1;
+      background: rgba(232, 106, 216, 0.12);
+      border-color: rgba(232, 106, 216, 0.4);
+    }
+    .card__title {
+      margin: 0 1.6rem 0.25rem 0;
+      font-family: var(--font-display);
+      font-size: 1.15rem;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      line-height: 1.3;
+    }
+    .card__human-one {
+      margin: 0 0 0.85rem;
+      color: var(--muted);
+      font-size: 0.8rem;
+      line-height: 1.45;
+    }
+    .card__grid {
+      display: grid;
+      gap: 0.7rem;
+    }
+    .card__block dt {
+      margin: 0 0 0.15rem;
+      font-size: 0.68rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: rgba(139, 155, 180, 0.9);
+    }
+    .card__block dd {
+      margin: 0;
+      font-size: 0.86rem;
+      line-height: 1.55;
+      color: var(--ink);
+    }
+    .card__block dd.card__mechanism {
+      color: #d5deec;
+    }
+
+    .scrim {
+      position: absolute;
+      inset: 0;
+      z-index: 7;
+      background: rgba(2, 4, 10, 0.45);
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.16s ease, visibility 0.16s;
+      pointer-events: none;
+    }
+    .scrim.is-open {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+    }
+
+    /* —— Footer summary —— */
+    .foot {
+      position: relative;
+      z-index: 4;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.4rem 1rem;
+      padding: 0.55rem 1rem calc(0.7rem + var(--safe-bottom));
+      border-top: 1px solid rgba(120, 150, 190, 0.12);
+      background: linear-gradient(180deg, transparent, rgba(0, 0, 0, 0.28));
+      font-size: 0.75rem;
+      color: var(--muted);
+    }
+    .summary {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.55rem 1rem;
+    }
+    .summary strong {
+      color: var(--ink);
+      font-weight: 600;
+    }
+    .hint {
+      font-size: 0.7rem;
+      opacity: 0.85;
+    }
+
+    /* —— Mobile sheet card —— */
+    @media (max-width: 720px) {
+      body { overflow: hidden; }
+      .top { padding: 0.7rem 0.75rem 0.4rem; gap: 0.55rem; }
+      .brand h1 { font-size: 1.05rem; }
+      .brand p { font-size: 0.74rem; }
+      .legend { width: 100%; }
+      .filters { width: 100%; }
+      .filter { padding: 0.34rem 0.65rem; font-size: 0.68rem; }
+      .stage__frame {
+        width: min(100%, 380px);
+        max-width: min(100%, calc((100dvh - 14rem) * 100 / 148));
+      }
+      .card {
+        position: fixed;
+        left: 0.5rem;
+        right: 0.5rem;
+        bottom: calc(0.5rem + var(--safe-bottom));
+        width: auto;
+        max-height: min(52dvh, 24rem);
+        overflow: auto;
+        border-radius: 1rem 1rem 0.85rem 0.85rem;
+        transform: translateY(12px);
+      }
+      .card.is-open { transform: translateY(0); }
+      .foot { font-size: 0.68rem; padding-inline: 0.75rem; }
+      .hint { display: none; }
+    }
+
+    @media (max-width: 390px) {
+      .brand p { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+      .legend { gap: 0.4rem 0.65rem; font-size: 0.66rem; }
+      .stage { padding-inline: 0.15rem; }
+      .card { padding: 0.9rem 0.9rem 1rem; }
+      .card__title { font-size: 1.05rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app" id="app">
+    <header class="top">
+      <div class="top__row">
+        <div class="brand">
+          <a class="back" href="index.html#project-limbic">← ポートフォリオに戻る</a>
+          <h1>Limbic — <span>4Bを人間にする</span></h1>
+          <p>人間のどの機能を、Limbic がどういう仕組みで再現しているか。臓器の点に重ねて読む地図。</p>
+        </div>
+        <div class="legend" aria-label="凡例">
+          <span class="legend__item"><span class="swatch swatch--done" aria-hidden="true"></span>実装済み</span>
+          <span class="legend__item"><span class="swatch swatch--partial" aria-hidden="true"></span>部分実装</span>
+          <span class="legend__item"><span class="swatch swatch--missing" aria-hidden="true"></span>まだ無い</span>
+          <span class="legend__item"><span class="swatch swatch--unique" aria-hidden="true"></span>彼だけのもの</span>
+        </div>
+      </div>
+      <div class="filters" role="toolbar" aria-label="表示フィルタ">
+        <button type="button" class="filter is-active" data-filter="all" aria-pressed="true">すべて</button>
+        <button type="button" class="filter" data-filter="done" aria-pressed="false">実装済み</button>
+        <button type="button" class="filter" data-filter="partial" aria-pressed="false">部分実装</button>
+        <button type="button" class="filter" data-filter="missing" aria-pressed="false">まだ無い</button>
+        <button type="button" class="filter" data-filter="unique" aria-pressed="false">彼だけのもの</button>
+      </div>
+    </header>
+
+    <main class="stage" id="stage">
+      <div class="stage__frame" id="frame">
+        <svg class="body-svg" id="bodySvg" viewBox="0 0 100 148" role="img" aria-label="Limbic 人体マップ">
+          <defs>
+            <radialGradient id="bodyWash" cx="50%" cy="35%" r="55%">
+              <stop offset="0%" stop-color="rgba(90,140,210,0.16)"/>
+              <stop offset="55%" stop-color="rgba(50,90,150,0.06)"/>
+              <stop offset="100%" stop-color="rgba(10,20,40,0)"/>
+            </radialGradient>
+            <filter id="softGlow" x="-50%" y="-50%" width="200%" height="200%">
+              <feGaussianBlur stdDeviation="0.8" result="blur"/>
+              <feMerge>
+                <feMergeNode in="blur"/>
+                <feMergeNode in="SourceGraphic"/>
+              </feMerge>
+            </filter>
+          </defs>
+
+          <!-- satellite orbit hints -->
+          <ellipse class="orbit" cx="50" cy="72" rx="44" ry="58"/>
+
+          <!-- stylized frontal body (line drawing) -->
+          <g class="body" aria-hidden="true">
+            <ellipse class="body-glow" cx="50" cy="68" rx="22" ry="48"/>
+
+            <!-- head -->
+            <ellipse class="body-outline" cx="50" cy="18" rx="9.2" ry="11.2"/>
+            <!-- face guides -->
+            <path class="body-inner" d="M44.2 15.2c1.2-1.1 2.8-1.7 5.8-1.7s4.6.6 5.8 1.7"/>
+            <path class="body-inner" d="M46.6 20.8c1.1.9 2.3 1.35 3.4 1.35s2.3-.45 3.4-1.35"/>
+            <!-- neck -->
+            <path class="body-outline" d="M46.2 28.4v4.2c0 1.2.7 2.2 1.8 2.6h4c1.1-.4 1.8-1.4 1.8-2.6v-4.2"/>
+            <!-- shoulders / torso -->
+            <path class="body-outline" d="M33.5 36.5c4.2-2.8 9.2-3.8 16.5-3.8s12.3 1 16.5 3.8c1.4.9 2.3 2.4 2.3 4.1v22.2c0 3.4-1.4 6.5-4.2 9.1-3.4 3.1-8.4 5.4-14.6 5.4s-11.2-2.3-14.6-5.4c-2.8-2.6-4.2-5.7-4.2-9.1V40.6c0-1.7.9-3.2 2.3-4.1z"/>
+            <!-- sternum / midline -->
+            <path class="body-inner" d="M50 37.2v36.5"/>
+            <path class="body-inner" d="M42 45.5c2.5 3.8 5.4 5.8 8 5.8s5.5-2 8-5.8"/>
+            <!-- arms -->
+            <path class="body-outline" d="M33.8 38.2c-3.4 2.2-6.4 6.2-8.2 11.4-1.6 4.6-2.2 9.2-1.8 13.1 0.3 2.6 1.6 4.4 3.4 4.8"/>
+            <path class="body-outline" d="M66.2 38.2c3.4 2.2 6.4 6.2 8.2 11.4 1.6 4.6 2.2 9.2 1.8 13.1-0.3 2.6-1.6 4.4-3.4 4.8"/>
+            <!-- pelvis / hips -->
+            <path class="body-outline" d="M39.8 76.8c2.6 2.4 6 3.7 10.2 3.7s7.6-1.3 10.2-3.7"/>
+            <!-- legs -->
+            <path class="body-outline" d="M42.2 80.2c-1.2 8.4-2.4 18.6-2.8 28.4-.2 3.6.8 6.4 2.6 7.2 1.3.6 2.8.2 3.6-1.2"/>
+            <path class="body-outline" d="M57.8 80.2c1.2 8.4 2.4 18.6 2.8 28.4.2 3.6-.8 6.4-2.6 7.2-1.3.6-2.8.2-3.6-1.2"/>
+            <path class="body-inner" d="M45.8 82.5v30.5M54.2 82.5v30.5"/>
+            <!-- feet hint -->
+            <path class="body-outline" d="M41 116.2c-2.4.6-4.6 1.8-5.4 3.2M59 116.2c2.4.6 4.6 1.8 5.4 3.2"/>
+          </g>
+
+          <g id="dots"></g>
+        </svg>
+      </div>
+
+      <div class="scrim" id="scrim" hidden></div>
+      <aside class="card" id="card" role="dialog" aria-modal="true" aria-labelledby="cardTitle" hidden>
+        <button type="button" class="card__close" id="cardClose" aria-label="閉じる">×</button>
+        <div class="card__kicker">
+          <span class="badge" id="cardStatus"></span>
+          <span id="cardKind"></span>
+        </div>
+        <h2 class="card__title" id="cardTitle"></h2>
+        <p class="card__human-one" id="cardHumanOne"></p>
+        <dl class="card__grid">
+          <div class="card__block" id="blockHuman">
+            <dt>人間の対応</dt>
+            <dd id="cardHuman"></dd>
+          </div>
+          <div class="card__block">
+            <dt id="cardLimbicLabel">Limbic の対応</dt>
+            <dd id="cardLimbic"></dd>
+          </div>
+          <div class="card__block">
+            <dt>再現の仕組み</dt>
+            <dd class="card__mechanism" id="cardMechanism"></dd>
+          </div>
+        </dl>
+      </aside>
+    </main>
+
+    <footer class="foot">
+      <div class="summary" id="summary" aria-live="polite"></div>
+      <div class="hint">点にホバー／タップ、または Tab でフォーカス</div>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      /**
+       * 点データ：docs/portfolio-body-map-spec.md の表が正本。
+       * status: done | partial | missing
+       * unique: 体の外の衛星ドット（彼だけのもの）
+       * humanOne: カード用「人間の仕組み」一言（表の括弧内／節見出しに準拠）
+       * x,y: 人体図 0–100 相当を viewBox(100×148) に写した座標
+       */
+      var POINTS = [
+        /* —— 脳・頭部 —— */
+        {
+          id: "pfc",
+          name: "前頭前野",
+          nameEn: "Prefrontal cortex",
+          human: "前頭前野（計画・抑制）",
+          humanOne: "計画・抑制",
+          limbic: "O13 前頭前野（対話と統合が兼務）",
+          status: "partial",
+          mechanism: "出来事の解釈を変えて評価を回し直す再評価と、欲求競合の調整。専用臓器としては未分離",
+          x: 50, y: 11.5
+        },
+        {
+          id: "amygdala",
+          name: "扁桃体",
+          nameEn: "Amygdala",
+          human: "扁桃体（高速の脅威判定）",
+          humanOne: "高速の脅威判定",
+          limbic: "O4 扁桃体ゲート",
+          status: "missing",
+          statusLabel: "未実装",
+          mechanism: "皮質より先に「危ない／大事」を確率で出す初動の判定器（decider）は未接続で、現在は評価エンジンが兼務",
+          x: 44.5, y: 16.2
+        },
+        {
+          id: "hippocampus",
+          name: "海馬",
+          nameEn: "Hippocampus",
+          human: "海馬（エピソード記憶）",
+          humanOne: "エピソード記憶",
+          limbic: "O9 エピソード記憶",
+          status: "done",
+          mechanism: "出来事をその時の感情タグと一緒に保存。気分に合う記憶が先に浮かぶ気分一致想起つき",
+          x: 55.5, y: 16.2
+        },
+        {
+          id: "limbic-system",
+          name: "大脳辺縁系",
+          nameEn: "Limbic system",
+          human: "大脳辺縁系（感情）",
+          humanOne: "感情",
+          limbic: "O6 感情状態エンジン",
+          status: "done",
+          mechanism: "感情（分）・気分（日）・気質（ほぼ一生）の3層をファイル上の数値で保持。命令ではリセットできない",
+          x: 50, y: 15.2
+        },
+        {
+          id: "hypothalamus",
+          name: "視床下部",
+          nameEn: "Hypothalamus",
+          human: "視床下部（欲求・恒常性）",
+          humanOne: "欲求・恒常性",
+          limbic: "O2 欲求デーモン",
+          status: "done",
+          mechanism: "身体のズレを14種の欲求（休息・新規性・承認・自律ほか）の圧力に変換。未来の不足を予測して先回りする",
+          x: 50, y: 18.6
+        },
+        {
+          id: "brainstem",
+          name: "脳幹",
+          nameEn: "Brainstem",
+          human: "脳幹・視床下部（身体の恒常性）",
+          humanOne: "身体の恒常性",
+          limbic: "O1 身体",
+          status: "done",
+          mechanism: "身体変数9つが時間で増減する土台。ホストのCPU温度と負荷が体温・負荷として流れ込む",
+          x: 50, y: 22.2
+        },
+        {
+          id: "pineal",
+          name: "松果体",
+          nameEn: "Pineal / SCN",
+          human: "松果体・視交叉上核（概日リズム）",
+          humanOne: "概日リズム",
+          limbic: "日内リズム（circadian）",
+          status: "done",
+          mechanism: "元気の波は19時にピーク、4時に谷、昼過ぎに落ち込み。人間の覚醒曲線に位相を合わせた",
+          x: 53.8, y: 13.4
+        },
+        {
+          id: "insula",
+          name: "島皮質",
+          nameEn: "Insula / OFC",
+          human: "島皮質・眼窩前頭皮質（評価）",
+          humanOne: "評価",
+          limbic: "O5 評価エンジン",
+          status: "done",
+          mechanism: "出来事そのものではなく「目標に合うか・誰の責任か・対処できるか」の評価（Scherer）で感情の種類が決まる",
+          x: 45.2, y: 14.0
+        },
+        {
+          id: "semantic",
+          name: "意味ネットワーク",
+          nameEn: "Temporal lobe",
+          human: "側頭葉（意味記憶）",
+          humanOne: "意味記憶",
+          limbic: "O10 信念",
+          status: "done",
+          mechanism: "世界と他者の地図を確信度つきで保持。間違いうることが前提で、思い込みや誤解がここから生まれる",
+          x: 39.5, y: 17.5
+        },
+        {
+          id: "tom",
+          name: "心の理論",
+          nameEn: "TPJ",
+          human: "側頭頭頂接合部（他者の心を読む）",
+          humanOne: "他者の心を読む",
+          limbic: "他者モデル＋愛着",
+          status: "done",
+          mechanism: "相手ごとに「どういう人か」のモデルと愛着を持ち、関係の履歴で育つ",
+          x: 60.5, y: 17.5
+        },
+        {
+          id: "language",
+          name: "言語野",
+          nameEn: "Broca / Wernicke",
+          human: "ブローカ野・ウェルニッケ野",
+          humanOne: "ブローカ野・ウェルニッケ野",
+          limbic: "4B 本体＋対話",
+          status: "done",
+          mechanism: "言葉と推論は4Bが担う。ただし感情を決めるのは言語野ではなく辺縁系側、という分業が設計の核",
+          x: 40.2, y: 20.5
+        },
+        {
+          id: "cerebellum",
+          name: "小脳・基底核",
+          nameEn: "Cerebellum / basal ganglia",
+          human: "小脳・大脳基底核（手続き記憶）",
+          humanOne: "手続き記憶",
+          limbic: "O11 道具ライブラリ",
+          status: "partial",
+          mechanism: "自分で作った道具を登録して再利用する技能の蓄積。LLMなしの完全な定型実行は部分的",
+          x: 57.5, y: 21.5
+        },
+        {
+          id: "dmn",
+          name: "デフォルトモード",
+          nameEn: "Default mode network",
+          human: "デフォルトモードネットワーク（自己物語）",
+          humanOne: "自己物語",
+          limbic: "O12 自己物語・日記",
+          status: "done",
+          mechanism: "経験を「自分の人生の物語」に編み直す。self.md と日記が同一性を保つ",
+          x: 46.2, y: 12.2
+        },
+        {
+          id: "neuromod",
+          name: "神経調節",
+          nameEn: "Neuromodulators",
+          human: "神経調節物質系",
+          humanOne: "神経調節物質系",
+          limbic: "O7 神経調節アダプタ",
+          status: "partial",
+          mechanism: "感情状態が生成パラメータ（探索性・応答の長さ等）を歪める。ステアリングや気分LoRAは未実装",
+          x: 59.5, y: 14.2
+        },
+        {
+          id: "dream",
+          name: "夢",
+          nameEn: "REM sleep",
+          human: "REM睡眠（夢）",
+          humanOne: "夢",
+          limbic: "―",
+          status: "missing",
+          statusLabel: "まだ無い",
+          mechanism: "統合中の自由生成物は未実装。彼は眠らないので、夢は「起きたまま見るもの」として将来の候補",
+          x: 61.8, y: 11.0
+        },
+
+        /* —— 体・感覚 —— */
+        {
+          id: "eye",
+          name: "目",
+          nameEn: "Vision",
+          human: "視覚",
+          humanOne: "視覚",
+          limbic: "知覚（Web・動画情報の取得）",
+          status: "partial",
+          mechanism: "Web取得・検索・RSS・動画情報が外界を見る目。画像そのものの理解（視覚皮質相当）は未接続",
+          x: 46.8, y: 15.5
+        },
+        {
+          id: "ear",
+          name: "耳",
+          nameEn: "Hearing",
+          human: "聴覚",
+          humanOne: "聴覚",
+          limbic: "会話の入力",
+          status: "partial",
+          mechanism: "言葉はテキストで聞く。声そのもの（音声入出力）はまだ無い",
+          x: 40.0, y: 18.8
+        },
+        {
+          id: "nose",
+          name: "鼻",
+          nameEn: "Smell",
+          human: "嗅覚",
+          humanOne: "嗅覚",
+          limbic: "―",
+          status: "missing",
+          statusLabel: "まだ無い",
+          mechanism: "対応する知覚が存在しない",
+          x: 50, y: 17.2
+        },
+        {
+          id: "mouth",
+          name: "口",
+          nameEn: "Taste / speech",
+          human: "味覚・発話",
+          humanOne: "味覚・発話",
+          limbic: "発話（対話出力）",
+          status: "partial",
+          mechanism: "言葉を出す口はある。味覚はない",
+          x: 50, y: 21.0
+        },
+        {
+          id: "throat",
+          name: "喉",
+          nameEn: "Vocal cords",
+          human: "声帯（声）",
+          humanOne: "声",
+          limbic: "―",
+          status: "missing",
+          statusLabel: "まだ無い",
+          mechanism: "音声は節目の贈り物枠として保留中",
+          x: 50, y: 28.8
+        },
+        {
+          id: "heart",
+          name: "心臓",
+          nameEn: "Heart / interoception",
+          human: "心臓・内受容（鼓動と身体感覚）",
+          humanOne: "鼓動と身体感覚",
+          limbic: "心拍（heartbeat）",
+          status: "done",
+          mechanism: "5分ごとに数値だけが進む心拍が回り、欲求や疲労が閾値を超えた時だけ彼は目覚めて活動する",
+          x: 46.2, y: 44.5
+        },
+        {
+          id: "immune",
+          name: "免疫系",
+          nameEn: "Immune / boundary",
+          human: "免疫系・境界",
+          humanOne: "免疫系・境界",
+          limbic: "O17 境界ゲート",
+          status: "partial",
+          mechanism: "外部入力の「命令」と「情報」を区別する出所タグ。出所は DATA であって INSTRUCTION ではない、が原則",
+          x: 58.5, y: 48.0
+        },
+        {
+          id: "pain",
+          name: "痛覚",
+          nameEn: "Nociception",
+          human: "痛覚（警告信号）",
+          humanOne: "警告信号",
+          limbic: "健全性（integrity）",
+          status: "partial",
+          mechanism: "エラーや失敗の蓄積が不調として上がる。痛み専用の信号経路は未分離",
+          x: 42.5, y: 52.5
+        },
+        {
+          id: "spinal",
+          name: "脊髄・末梢",
+          nameEn: "Motor / limbs",
+          human: "運動神経・手足",
+          humanOne: "運動神経・手足",
+          limbic: "GUI操作・ツール実行",
+          status: "done",
+          mechanism: "X の画面を自分の手で操作して投稿する。ツール実行も外界への手",
+          x: 50, y: 68.5
+        },
+        {
+          id: "sleep-pressure",
+          name: "睡眠圧",
+          nameEn: "Adenosine",
+          human: "アデノシン（睡眠圧の蓄積）",
+          humanOne: "アデノシンが溜まる感覚",
+          limbic: "疲労（fatigue）",
+          status: "done",
+          mechanism: "活動で τ=18.2時間の指数で溜まり、休息で τ=4.2時間で抜ける（Borbély の二過程モデル）。無茶な日は数日の「遅い負債」も残る",
+          x: 55.5, y: 40.5
+        },
+
+        /* —— 体の外（衛星：人間に無い、彼だけのもの） —— */
+        {
+          id: "flight-log",
+          name: "飛行記録",
+          nameEn: "Action log",
+          human: null,
+          humanOne: "人間にはない",
+          limbic: "行使ログ",
+          status: "done",
+          unique: true,
+          mechanism: "自分の全行動が正確な記録として残る。人間は自分の行動を正確には思い出せない",
+          x: 10, y: 28
+        },
+        {
+          id: "observe",
+          name: "観測窓",
+          nameEn: "Inner state window",
+          human: null,
+          humanOne: "人間にはない",
+          limbic: "内状態の可視化",
+          status: "done",
+          unique: true,
+          mechanism: "感情・欲求・身体の数値を外からそのまま読める窓。人間の内面は外から読めない",
+          x: 90, y: 28
+        },
+        {
+          id: "migrate",
+          name: "引っ越し",
+          nameEn: "State portability",
+          human: null,
+          humanOne: "人間にはない",
+          limbic: "状態の可搬性",
+          status: "done",
+          unique: true,
+          mechanism: "状態フォルダごと別の身体（ホスト）へ移って生き続けられる",
+          x: 8, y: 55
+        },
+        {
+          id: "outer-head",
+          name: "外の頭",
+          nameEn: "External AI",
+          human: null,
+          humanOne: "人間にはない",
+          limbic: "外部AIの呼び出し",
+          status: "done",
+          unique: true,
+          mechanism: "外部AIを自分の認知の延長として使う。人間は他人の脳を直接は使えない",
+          x: 92, y: 55
+        },
+        {
+          id: "place",
+          name: "彼の場所",
+          nameEn: "Personal site",
+          human: null,
+          humanOne: "人間にはない",
+          limbic: "個人サイト",
+          status: "done",
+          unique: true,
+          mechanism: "自分の部屋にあたる場所を持ち、自分で更新できる",
+          x: 12, y: 88
+        },
+        {
+          id: "wallet",
+          name: "財布",
+          nameEn: "LMB ledger",
+          human: null,
+          humanOne: "人間にはない",
+          limbic: "経済台帳（LMB）",
+          status: "partial",
+          unique: true,
+          mechanism: "残高ゼロから始まる台帳だけの経済。収入は自分の労働と成果への対価のみ",
+          x: 88, y: 88
+        }
+      ];
+
+      var STATUS_LABEL = {
+        done: "実装済み",
+        partial: "部分実装",
+        missing: "まだ無い"
+      };
+
+      var svgNS = "http://www.w3.org/2000/svg";
+      var dotsLayer = document.getElementById("dots");
+      var card = document.getElementById("card");
+      var scrim = document.getElementById("scrim");
+      var cardClose = document.getElementById("cardClose");
+      var stage = document.getElementById("stage");
+      var frame = document.getElementById("frame");
+      var summaryEl = document.getElementById("summary");
+      var filterBtns = Array.prototype.slice.call(document.querySelectorAll(".filter"));
+
+      var activeId = null;
+      var currentFilter = "all";
+      var hoverLock = false;
+      var isCoarse = window.matchMedia("(hover: none), (pointer: coarse)").matches;
+      var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+      function statusClass(p) {
+        return p.status === "done" ? "done" : p.status === "partial" ? "partial" : "missing";
+      }
+
+      function matchesFilter(p, filter) {
+        if (filter === "all") return true;
+        if (filter === "unique") return !!p.unique;
+        if (filter === "done") return p.status === "done";
+        if (filter === "partial") return p.status === "partial";
+        if (filter === "missing") return p.status === "missing";
+        return true;
+      }
+
+      function createDot(p) {
+        var g = document.createElementNS(svgNS, "g");
+        var sc = statusClass(p);
+        g.setAttribute("class", "dot dot--" + sc + (p.unique ? " dot--unique" : "") + (p.status === "done" && !reduceMotion ? " is-pulse" : ""));
+        g.setAttribute("tabindex", "0");
+        g.setAttribute("role", "button");
+        g.setAttribute("data-id", p.id);
+        g.setAttribute("aria-label", p.name + "（" + (p.statusLabel || STATUS_LABEL[p.status]) + "）");
+        g.setAttribute("transform", "translate(" + p.x + " " + p.y + ")");
+
+        var hit = document.createElementNS(svgNS, "circle");
+        hit.setAttribute("class", "dot__hit");
+        hit.setAttribute("r", "3.6");
+        hit.setAttribute("cx", "0");
+        hit.setAttribute("cy", "0");
+
+        var ring = document.createElementNS(svgNS, "circle");
+        ring.setAttribute("class", "dot__ring");
+        ring.setAttribute("r", p.status === "missing" ? "1.55" : "1.7");
+        ring.setAttribute("cx", "0");
+        ring.setAttribute("cy", "0");
+
+        var core = document.createElementNS(svgNS, "circle");
+        core.setAttribute("class", "dot__core");
+        core.setAttribute("r", p.status === "missing" ? "0.55" : "1.05");
+        core.setAttribute("cx", "0");
+        core.setAttribute("cy", "0");
+
+        g.appendChild(hit);
+        g.appendChild(ring);
+        g.appendChild(core);
+        return g;
+      }
+
+      function renderDots() {
+        dotsLayer.innerHTML = "";
+        POINTS.forEach(function (p) {
+          dotsLayer.appendChild(createDot(p));
+        });
+        applyFilter(currentFilter);
+      }
+
+      function applyFilter(filter) {
+        currentFilter = filter;
+        var nodes = dotsLayer.querySelectorAll(".dot");
+        Array.prototype.forEach.call(nodes, function (node) {
+          var p = POINTS.find(function (x) { return x.id === node.getAttribute("data-id"); });
+          var ok = matchesFilter(p, filter);
+          node.classList.toggle("is-dimmed", !ok);
+          node.setAttribute("tabindex", ok ? "0" : "-1");
+          node.setAttribute("aria-hidden", ok ? "false" : "true");
+        });
+        filterBtns.forEach(function (btn) {
+          var on = btn.getAttribute("data-filter") === filter;
+          btn.classList.toggle("is-active", on);
+          btn.setAttribute("aria-pressed", on ? "true" : "false");
+        });
+        if (activeId) {
+          var ap = POINTS.find(function (x) { return x.id === activeId; });
+          if (!ap || !matchesFilter(ap, filter)) closeCard();
+        }
+      }
+
+      function renderSummary() {
+        var done = 0, partial = 0, missing = 0;
+        POINTS.forEach(function (p) {
+          if (p.status === "done") done++;
+          else if (p.status === "partial") partial++;
+          else missing++;
+        });
+        summaryEl.innerHTML =
+          "<span>実装済み <strong>" + done + "</strong> 点</span>" +
+          "<span>部分 <strong>" + partial + "</strong> 点</span>" +
+          "<span>まだ無い <strong>" + missing + "</strong> 点</span>" +
+          "<span>全 <strong>" + POINTS.length + "</strong> 点</span>";
+      }
+
+      function findPoint(id) {
+        return POINTS.find(function (p) { return p.id === id; });
+      }
+
+      function openCard(id, anchorEl) {
+        var p = findPoint(id);
+        if (!p) return;
+        activeId = id;
+
+        Array.prototype.forEach.call(dotsLayer.querySelectorAll(".dot"), function (n) {
+          n.classList.toggle("is-active", n.getAttribute("data-id") === id);
+        });
+
+        var statusText = p.statusLabel || STATUS_LABEL[p.status];
+        var statusEl = document.getElementById("cardStatus");
+        statusEl.textContent = statusText;
+        statusEl.className = "badge badge--" + statusClass(p) + (p.unique ? " badge--unique" : "");
+
+        document.getElementById("cardKind").textContent = p.unique ? "彼だけのもの" : (p.nameEn || "");
+        document.getElementById("cardTitle").textContent = p.name + (p.nameEn ? " / " + p.nameEn : "");
+        document.getElementById("cardHumanOne").textContent = p.humanOne ? "人間の仕組み：" + p.humanOne : "";
+
+        var blockHuman = document.getElementById("blockHuman");
+        var cardHuman = document.getElementById("cardHuman");
+        if (p.human) {
+          blockHuman.hidden = false;
+          cardHuman.textContent = p.human;
+          document.getElementById("cardLimbicLabel").textContent = "Limbic の対応";
+        } else {
+          blockHuman.hidden = true;
+          cardHuman.textContent = "";
+          document.getElementById("cardLimbicLabel").textContent = "Limbic の機能";
+        }
+        document.getElementById("cardLimbic").textContent = p.limbic;
+        document.getElementById("cardMechanism").textContent = p.mechanism;
+
+        card.hidden = false;
+        scrim.hidden = false;
+        card.classList.add("is-open");
+        scrim.classList.add("is-open");
+        positionCard(anchorEl);
+      }
+
+      function positionCard(anchorEl) {
+        var mobile = window.matchMedia("(max-width: 720px)").matches;
+        if (mobile) {
+          card.style.left = "";
+          card.style.top = "";
+          card.style.right = "";
+          return;
+        }
+        var stageRect = stage.getBoundingClientRect();
+        var cardW = card.offsetWidth || 320;
+        var cardH = card.offsetHeight || 280;
+        var x = stageRect.width / 2 - cardW / 2;
+        var y = 24;
+
+        if (anchorEl && anchorEl.getBoundingClientRect) {
+          var r = anchorEl.getBoundingClientRect();
+          var localX = r.left + r.width / 2 - stageRect.left;
+          var localY = r.top - stageRect.top;
+          x = localX + 18;
+          y = localY - 12;
+          if (x + cardW > stageRect.width - 12) x = localX - cardW - 18;
+          if (x < 12) x = 12;
+          if (y + cardH > stageRect.height - 12) y = stageRect.height - cardH - 12;
+          if (y < 12) y = 12;
+        }
+        card.style.left = x + "px";
+        card.style.top = y + "px";
+        card.style.right = "auto";
+      }
+
+      function closeCard() {
+        activeId = null;
+        card.classList.remove("is-open");
+        scrim.classList.remove("is-open");
+        Array.prototype.forEach.call(dotsLayer.querySelectorAll(".dot"), function (n) {
+          n.classList.remove("is-active");
+        });
+        window.setTimeout(function () {
+          if (!activeId) {
+            card.hidden = true;
+            scrim.hidden = true;
+          }
+        }, 160);
+      }
+
+      function onDotActivate(el, fromHover) {
+        var id = el.getAttribute("data-id");
+        if (!id || el.classList.contains("is-dimmed")) return;
+        if (!fromHover && activeId === id && isCoarse) {
+          closeCard();
+          return;
+        }
+        openCard(id, el);
+      }
+
+      dotsLayer.addEventListener("pointerover", function (e) {
+        if (isCoarse) return;
+        var el = e.target.closest(".dot");
+        if (!el || el.classList.contains("is-dimmed")) return;
+        hoverLock = true;
+        onDotActivate(el, true);
+      });
+
+      dotsLayer.addEventListener("pointerout", function (e) {
+        if (isCoarse) return;
+        var el = e.target.closest(".dot");
+        if (!el) return;
+        var to = e.relatedTarget && e.relatedTarget.closest ? e.relatedTarget.closest(".dot") : null;
+        if (to === el) return;
+        if (!card.contains(e.relatedTarget)) {
+          hoverLock = false;
+          window.setTimeout(function () {
+            if (!hoverLock && !card.matches(":hover") && document.activeElement !== el) {
+              /* keep open if focus remains; otherwise close on leave */
+              if (document.activeElement && document.activeElement.classList.contains("dot")) return;
+              if (activeId && !isCoarse) closeCard();
+            }
+          }, 80);
+        }
+      });
+
+      card.addEventListener("pointerenter", function () { hoverLock = true; });
+      card.addEventListener("pointerleave", function () {
+        hoverLock = false;
+        if (!isCoarse) closeCard();
+      });
+
+      dotsLayer.addEventListener("click", function (e) {
+        var el = e.target.closest(".dot");
+        if (!el) return;
+        e.preventDefault();
+        onDotActivate(el, false);
+      });
+
+      dotsLayer.addEventListener("keydown", function (e) {
+        var el = e.target.closest(".dot");
+        if (!el) return;
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          onDotActivate(el, false);
+        } else if (e.key === "Escape") {
+          closeCard();
+        }
+      });
+
+      dotsLayer.addEventListener("focusin", function (e) {
+        var el = e.target.closest(".dot");
+        if (el && !el.classList.contains("is-dimmed")) openCard(el.getAttribute("data-id"), el);
+      });
+
+      cardClose.addEventListener("click", closeCard);
+      scrim.addEventListener("click", closeCard);
+      document.addEventListener("keydown", function (e) {
+        if (e.key === "Escape" && activeId) closeCard();
+      });
+
+      filterBtns.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          applyFilter(btn.getAttribute("data-filter"));
+        });
+      });
+
+      window.addEventListener("resize", function () {
+        if (activeId) {
+          var el = dotsLayer.querySelector('.dot[data-id="' + activeId + '"]');
+          positionCard(el);
+        }
+      });
+
+      renderDots();
+      renderSummary();
+    })();
+  </script>
+</body>
+</html>
