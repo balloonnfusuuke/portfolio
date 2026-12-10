@@ -189,9 +189,11 @@
       opacity: 0.45;
     }
     .subglow.is-dimmed { opacity: 0.06; }
-    .subglow--done { opacity: 0.4; }
-    .subglow--partial { opacity: 0.32; }
-    .subglow--missing { opacity: 0.18; }
+    .subglow--done { opacity: 0.28; }
+    .subglow--partial { opacity: 0.22; }
+    .subglow--missing { opacity: 0.14; }
+    /* 頭部内側では暈しを弱め、塗りが白頭に溶けないようにする */
+    .subglow.subglow--head { opacity: 0.12; }
 
     .leader {
       fill: none;
@@ -217,21 +219,30 @@
     }
     .dot:focus-visible .dot__ring { stroke-width: 0.55; }
 
-    .dot--done .dot__core { fill: var(--ink); }
+    .dot--done .dot__core {
+      fill: var(--ink);
+      opacity: 1;
+    }
     .dot--done .dot__ring {
       fill: none;
       stroke: var(--gold);
-      stroke-width: 0.38;
+      stroke-width: 0.4;
+      stroke-opacity: 1;
+      opacity: 1;
     }
     .dot--done.is-pulse .dot__ring {
       animation: goldPulse 2.8s ease-in-out infinite;
     }
 
-    .dot--partial .dot__core { fill: var(--gold); }
+    .dot--partial .dot__core {
+      fill: var(--gold-ink);
+      opacity: 1;
+    }
     .dot--partial .dot__ring {
       fill: none;
-      stroke: rgba(201, 162, 39, 0.35);
-      stroke-width: 0.28;
+      stroke: rgba(133, 104, 26, 0.45);
+      stroke-width: 0.3;
+      opacity: 1;
     }
 
     .dot--missing .dot__core { fill: transparent; }
@@ -261,12 +272,13 @@
     }
     .dot.is-active .dot__ring { stroke-width: 0.55; }
 
+    /* 塗りは動かさず、金リングの stroke-opacity だけ明滅 */
     @keyframes goldPulse {
-      0%, 100% { opacity: 0.45; stroke-width: 0.32; }
-      50% { opacity: 1; stroke-width: 0.5; }
+      0%, 100% { stroke-opacity: 0.72; stroke-width: 0.36; }
+      50% { stroke-opacity: 1; stroke-width: 0.52; }
     }
     @media (prefers-reduced-motion: reduce) {
-      .dot--done.is-pulse .dot__ring { animation: none; }
+      .dot--done.is-pulse .dot__ring { animation: none; stroke-opacity: 1; }
     }
 
     .lb-card {
@@ -773,12 +785,12 @@
         var sc = statusClass(p);
         var head = p.zone === "head";
         var el = document.createElementNS(svgNS, "ellipse");
-        el.setAttribute("class", "subglow subglow--" + sc);
+        el.setAttribute("class", "subglow subglow--" + sc + (head ? " subglow--head" : ""));
         el.setAttribute("data-id", p.id);
         el.setAttribute("cx", String(p.x));
         el.setAttribute("cy", String(p.y));
-        el.setAttribute("rx", head ? "1.7" : "2.6");
-        el.setAttribute("ry", head ? "1.35" : "2.1");
+        el.setAttribute("rx", head ? "1.4" : "2.6");
+        el.setAttribute("ry", head ? "1.1" : "2.1");
         el.setAttribute("fill", SUB_FILL[sc]);
         el.setAttribute("filter", "url(#subBlur)");
         return el;
