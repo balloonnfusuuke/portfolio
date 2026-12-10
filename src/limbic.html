@@ -192,11 +192,11 @@
     }
     .stage__frame {
       position: relative;
-      width: min(100%, 520px);
+      width: min(100%, 420px);
       height: 100%;
       max-height: 100%;
-      aspect-ratio: 100 / 148;
-      max-width: min(100%, calc((100dvh - 11.5rem) * 100 / 148));
+      aspect-ratio: 100 / 104;
+      max-width: min(100%, calc((100dvh - 11.5rem) * 100 / 104));
     }
     .body-svg {
       width: 100%;
@@ -205,30 +205,29 @@
       overflow: visible;
       touch-action: manipulation;
     }
-    .body-glow {
-      fill: url(#bodyWash);
-      opacity: 0.9;
-    }
-    .body-outline {
-      fill: none;
-      stroke: var(--body-stroke);
-      stroke-width: 0.55;
-      stroke-linecap: round;
-      stroke-linejoin: round;
-      filter: drop-shadow(0 0 2px rgba(120, 180, 255, 0.25));
-    }
-    .body-inner {
-      fill: none;
-      stroke: rgba(150, 185, 225, 0.22);
-      stroke-width: 0.35;
-      stroke-linecap: round;
-      stroke-linejoin: round;
-    }
     .orbit {
       fill: none;
-      stroke: rgba(232, 106, 216, 0.18);
-      stroke-width: 0.3;
-      stroke-dasharray: 1.2 1.4;
+      stroke: rgba(232, 106, 216, 0.14);
+      stroke-width: 0.28;
+      stroke-dasharray: 1.1 1.5;
+    }
+    .mannequin {
+      pointer-events: none;
+    }
+    .subglow {
+      pointer-events: none;
+      mix-blend-mode: screen;
+    }
+    .subglow.is-dimmed { opacity: 0.08; }
+    .subglow--done { opacity: 0.55; }
+    .subglow--partial { opacity: 0.38; }
+    .subglow--missing { opacity: 0.22; }
+    .dot--done.is-pulse .dot__bloom {
+      animation: bloomPulse 2.4s ease-in-out infinite;
+    }
+    @keyframes bloomPulse {
+      0%, 100% { opacity: 0.45; }
+      50% { opacity: 0.8; }
     }
 
     .dot {
@@ -502,8 +501,8 @@
       .filters { width: 100%; }
       .filter { padding: 0.34rem 0.65rem; font-size: 0.68rem; }
       .stage__frame {
-        width: min(100%, 380px);
-        max-width: min(100%, calc((100dvh - 14rem) * 100 / 148));
+        width: min(100%, 340px);
+        max-width: min(100%, calc((100dvh - 14rem) * 100 / 104));
       }
       .card {
         position: fixed;
@@ -557,54 +556,187 @@
 
     <main class="stage" id="stage">
       <div class="stage__frame" id="frame">
-        <svg class="body-svg" id="bodySvg" viewBox="0 0 100 148" role="img" aria-label="Limbic 人体マップ">
+        <svg class="body-svg" id="bodySvg" viewBox="0 0 100 104" role="img" aria-label="Limbic 人体マップ">
           <defs>
-            <radialGradient id="bodyWash" cx="50%" cy="35%" r="55%">
-              <stop offset="0%" stop-color="rgba(90,140,210,0.16)"/>
-              <stop offset="55%" stop-color="rgba(50,90,150,0.06)"/>
-              <stop offset="100%" stop-color="rgba(10,20,40,0)"/>
+            <!-- matte studio grays -->
+            <radialGradient id="headGrad" cx="34%" cy="28%" r="70%">
+              <stop offset="0%" stop-color="#f5f6f8"/>
+              <stop offset="38%" stop-color="#d8dce4"/>
+              <stop offset="72%" stop-color="#b0b7c4"/>
+              <stop offset="100%" stop-color="#8a93a3"/>
             </radialGradient>
-            <filter id="softGlow" x="-50%" y="-50%" width="200%" height="200%">
-              <feGaussianBlur stdDeviation="0.8" result="blur"/>
+            <linearGradient id="torsoGrad" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0%" stop-color="#949dac"/>
+              <stop offset="24%" stop-color="#c2c9d3"/>
+              <stop offset="50%" stop-color="#d8dde5"/>
+              <stop offset="76%" stop-color="#b5bdc8"/>
+              <stop offset="100%" stop-color="#9099a8"/>
+            </linearGradient>
+            <linearGradient id="cylArm" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0%" stop-color="#858e9d"/>
+              <stop offset="30%" stop-color="#c9cfd8"/>
+              <stop offset="52%" stop-color="#e8ecf1"/>
+              <stop offset="78%" stop-color="#b4bcc8"/>
+              <stop offset="100%" stop-color="#848d9c"/>
+            </linearGradient>
+            <linearGradient id="cylLeg" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0%" stop-color="#7e8796"/>
+              <stop offset="28%" stop-color="#c0c7d1"/>
+              <stop offset="52%" stop-color="#e2e6ec"/>
+              <stop offset="78%" stop-color="#aeb6c3"/>
+              <stop offset="100%" stop-color="#7f8897"/>
+            </linearGradient>
+            <linearGradient id="neckGrad" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0%" stop-color="#97a0af"/>
+              <stop offset="45%" stop-color="#dce1e8"/>
+              <stop offset="100%" stop-color="#97a0af"/>
+            </linearGradient>
+            <radialGradient id="jointGrad" cx="38%" cy="32%" r="68%">
+              <stop offset="0%" stop-color="#e0e4ea"/>
+              <stop offset="100%" stop-color="#9aa3b2"/>
+            </radialGradient>
+            <radialGradient id="handGrad" cx="35%" cy="30%" r="70%">
+              <stop offset="0%" stop-color="#e8ecf1"/>
+              <stop offset="100%" stop-color="#9aa3b2"/>
+            </radialGradient>
+            <radialGradient id="footGrad" cx="40%" cy="30%" r="70%">
+              <stop offset="0%" stop-color="#dce1e8"/>
+              <stop offset="100%" stop-color="#87909f"/>
+            </radialGradient>
+            <radialGradient id="floorShadow" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="rgba(0,0,0,0.5)"/>
+              <stop offset="50%" stop-color="rgba(0,0,0,0.16)"/>
+              <stop offset="100%" stop-color="rgba(0,0,0,0)"/>
+            </radialGradient>
+            <radialGradient id="subCyan" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="rgba(86,224,255,0.85)"/>
+              <stop offset="45%" stop-color="rgba(86,224,255,0.28)"/>
+              <stop offset="100%" stop-color="rgba(86,224,255,0)"/>
+            </radialGradient>
+            <radialGradient id="subAmber" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="rgba(240,177,74,0.7)"/>
+              <stop offset="45%" stop-color="rgba(240,177,74,0.22)"/>
+              <stop offset="100%" stop-color="rgba(240,177,74,0)"/>
+            </radialGradient>
+            <radialGradient id="subGhost" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="rgba(180,190,210,0.45)"/>
+              <stop offset="50%" stop-color="rgba(180,190,210,0.12)"/>
+              <stop offset="100%" stop-color="rgba(180,190,210,0)"/>
+            </radialGradient>
+            <filter id="bodySoft" x="-10%" y="-6%" width="120%" height="118%">
+              <feGaussianBlur in="SourceAlpha" stdDeviation="0.4" result="b"/>
+              <feOffset dx="0.2" dy="0.45" result="o"/>
+              <feComponentTransfer in="o" result="s">
+                <feFuncA type="linear" slope="0.2"/>
+              </feComponentTransfer>
               <feMerge>
-                <feMergeNode in="blur"/>
+                <feMergeNode in="s"/>
                 <feMergeNode in="SourceGraphic"/>
               </feMerge>
             </filter>
+            <filter id="subBlur" x="-80%" y="-80%" width="260%" height="260%">
+              <feGaussianBlur stdDeviation="1.2"/>
+            </filter>
           </defs>
 
-          <!-- satellite orbit hints -->
-          <ellipse class="orbit" cx="50" cy="72" rx="44" ry="58"/>
+          <ellipse class="orbit" cx="50" cy="48" rx="40" ry="42" aria-hidden="true"/>
 
-          <!-- stylized frontal body (line drawing) -->
-          <g class="body" aria-hidden="true">
-            <ellipse class="body-glow" cx="50" cy="68" rx="22" ry="48"/>
+          <!-- soft floor contact / float -->
+          <ellipse cx="50" cy="93.6" rx="13.5" ry="1.85" fill="url(#floorShadow)" opacity="0.9" aria-hidden="true"/>
+
+          <!--
+            ~7.5頭身・特徴のないマットマネキン
+            頭頂≈4 / あご≈15 / 股≈48 / 膝≈69 / 足底≈86.5
+          -->
+          <g class="mannequin" filter="url(#bodySoft)" aria-hidden="true">
+            <!-- continuous limb capsules (no discrete ball joints) -->
+            <g id="legL">
+              <path fill="url(#cylLeg)" d="
+                M42.4 48.2
+                C42.4 46.6 43.6 45.6 45.0 45.6
+                C46.4 45.6 47.6 46.6 47.6 48.2
+                L47.55 67.8
+                C47.7 68.6 47.7 69.4 47.55 70.2
+                L47.4 84.6
+                C47.4 86.2 46.2 87.2 44.6 87.2
+                C43.4 87.2 42.4 86.5 42.15 85.5
+                L42.3 70.2
+                C42.15 69.4 42.15 68.6 42.3 67.8
+                Z"/>
+              <ellipse cx="44.5" cy="86.55" rx="3.55" ry="1.55" fill="url(#footGrad)"/>
+            </g>
+            <g id="legR">
+              <path fill="url(#cylLeg)" d="
+                M52.4 48.2
+                C52.4 46.6 53.6 45.6 55.0 45.6
+                C56.4 45.6 57.6 46.6 57.6 48.2
+                L57.55 67.8
+                C57.7 68.6 57.7 69.4 57.55 70.2
+                L57.4 84.6
+                C57.4 86.2 56.2 87.2 54.6 87.2
+                C53.4 87.2 52.4 86.5 52.15 85.5
+                L52.3 70.2
+                C52.15 69.4 52.15 68.6 52.3 67.8
+                Z"/>
+              <ellipse cx="55.5" cy="86.55" rx="3.55" ry="1.55" fill="url(#footGrad)"/>
+            </g>
+
+            <g id="armL" transform="rotate(7 38.2 22)">
+              <path fill="url(#cylArm)" d="
+                M35.9 21.0
+                C35.9 19.7 37.0 18.8 38.2 18.8
+                C39.4 18.8 40.5 19.7 40.5 21.0
+                L40.35 34.8
+                C40.5 35.5 40.5 36.2 40.35 36.9
+                L40.2 48.6
+                C40.2 50.0 39.1 50.9 37.9 50.9
+                C36.7 50.9 35.7 50.0 35.7 48.6
+                L35.85 36.9
+                C35.7 36.2 35.7 35.5 35.85 34.8
+                Z"/>
+              <ellipse cx="37.9" cy="50.35" rx="1.95" ry="2.2" fill="url(#handGrad)"/>
+            </g>
+            <g id="armR" transform="rotate(-7 61.8 22)">
+              <path fill="url(#cylArm)" d="
+                M59.5 21.0
+                C59.5 19.7 60.6 18.8 61.8 18.8
+                C63.0 18.8 64.1 19.7 64.1 21.0
+                L63.95 34.8
+                C64.1 35.5 64.1 36.2 63.95 36.9
+                L63.8 48.6
+                C63.8 50.0 62.7 50.9 61.5 50.9
+                C60.3 50.9 59.3 50.0 59.3 48.6
+                L59.45 36.9
+                C59.3 36.2 59.3 35.5 59.45 34.8
+                Z"/>
+              <ellipse cx="61.5" cy="50.35" rx="1.95" ry="2.2" fill="url(#handGrad)"/>
+            </g>
+
+            <!-- torso -->
+            <path fill="url(#torsoGrad)" d="
+              M40.2 19.8
+              C42.0 18.2 45.5 17.2 50 17.2
+              C54.5 17.2 58.0 18.2 59.8 19.8
+              C61.6 21.6 62.4 24.0 62.35 27.0
+              L61.85 40.6
+              C61.6 44.2 59.6 46.8 56.4 47.9
+              C54.2 48.7 52.0 49.1 50 49.1
+              C48.0 49.1 45.8 48.7 43.6 47.9
+              C40.4 46.8 38.4 44.2 38.15 40.6
+              L37.65 27.0
+              C37.6 24.0 38.4 21.6 40.2 19.8
+              Z"/>
+            <ellipse cx="47.4" cy="29.8" rx="4.8" ry="10.2" fill="#f4f6f9" opacity="0.16"/>
+
+            <!-- neck -->
+            <rect x="47.45" y="14.4" width="5.1" height="3.8" rx="2.0" fill="url(#neckGrad)"/>
 
             <!-- head -->
-            <ellipse class="body-outline" cx="50" cy="18" rx="9.2" ry="11.2"/>
-            <!-- face guides -->
-            <path class="body-inner" d="M44.2 15.2c1.2-1.1 2.8-1.7 5.8-1.7s4.6.6 5.8 1.7"/>
-            <path class="body-inner" d="M46.6 20.8c1.1.9 2.3 1.35 3.4 1.35s2.3-.45 3.4-1.35"/>
-            <!-- neck -->
-            <path class="body-outline" d="M46.2 28.4v4.2c0 1.2.7 2.2 1.8 2.6h4c1.1-.4 1.8-1.4 1.8-2.6v-4.2"/>
-            <!-- shoulders / torso -->
-            <path class="body-outline" d="M33.5 36.5c4.2-2.8 9.2-3.8 16.5-3.8s12.3 1 16.5 3.8c1.4.9 2.3 2.4 2.3 4.1v22.2c0 3.4-1.4 6.5-4.2 9.1-3.4 3.1-8.4 5.4-14.6 5.4s-11.2-2.3-14.6-5.4c-2.8-2.6-4.2-5.7-4.2-9.1V40.6c0-1.7.9-3.2 2.3-4.1z"/>
-            <!-- sternum / midline -->
-            <path class="body-inner" d="M50 37.2v36.5"/>
-            <path class="body-inner" d="M42 45.5c2.5 3.8 5.4 5.8 8 5.8s5.5-2 8-5.8"/>
-            <!-- arms -->
-            <path class="body-outline" d="M33.8 38.2c-3.4 2.2-6.4 6.2-8.2 11.4-1.6 4.6-2.2 9.2-1.8 13.1 0.3 2.6 1.6 4.4 3.4 4.8"/>
-            <path class="body-outline" d="M66.2 38.2c3.4 2.2 6.4 6.2 8.2 11.4 1.6 4.6 2.2 9.2 1.8 13.1-0.3 2.6-1.6 4.4-3.4 4.8"/>
-            <!-- pelvis / hips -->
-            <path class="body-outline" d="M39.8 76.8c2.6 2.4 6 3.7 10.2 3.7s7.6-1.3 10.2-3.7"/>
-            <!-- legs -->
-            <path class="body-outline" d="M42.2 80.2c-1.2 8.4-2.4 18.6-2.8 28.4-.2 3.6.8 6.4 2.6 7.2 1.3.6 2.8.2 3.6-1.2"/>
-            <path class="body-outline" d="M57.8 80.2c1.2 8.4 2.4 18.6 2.8 28.4.2 3.6-.8 6.4-2.6 7.2-1.3.6-2.8.2-3.6-1.2"/>
-            <path class="body-inner" d="M45.8 82.5v30.5M54.2 82.5v30.5"/>
-            <!-- feet hint -->
-            <path class="body-outline" d="M41 116.2c-2.4.6-4.6 1.8-5.4 3.2M59 116.2c2.4.6 4.6 1.8 5.4 3.2"/>
+            <ellipse cx="50" cy="9.6" rx="5.5" ry="5.65" fill="url(#headGrad)"/>
+            <ellipse cx="50" cy="14.4" rx="3.1" ry="0.75" fill="#7a8494" opacity="0.22"/>
           </g>
 
+          <g id="subsurface" aria-hidden="true"></g>
           <g id="dots"></g>
         </svg>
       </div>
@@ -650,7 +782,7 @@
        * status: done | partial | missing
        * unique: 体の外の衛星ドット（彼だけのもの）
        * humanOne: カード用「人間の仕組み」一言（表の括弧内／節見出しに準拠）
-       * x,y: 人体図 0–100 相当を viewBox(100×148) に写した座標
+       * x,y: viewBox(100×104) 上の座標。頭頂≈4.2 / あご≈15.2 / 股≈48 / 足底≈86.7（約7.5頭身）
        */
       var POINTS = [
         /* —— 脳・頭部 —— */
@@ -663,7 +795,7 @@
           limbic: "O13 前頭前野（対話と統合が兼務）",
           status: "partial",
           mechanism: "出来事の解釈を変えて評価を回し直す再評価と、欲求競合の調整。専用臓器としては未分離",
-          x: 50, y: 11.5
+          x: 50, y: 5.6
         },
         {
           id: "amygdala",
@@ -675,7 +807,7 @@
           status: "missing",
           statusLabel: "未実装",
           mechanism: "皮質より先に「危ない／大事」を確率で出す初動の判定器（decider）は未接続で、現在は評価エンジンが兼務",
-          x: 44.5, y: 16.2
+          x: 46.2, y: 11.0
         },
         {
           id: "hippocampus",
@@ -686,7 +818,7 @@
           limbic: "O9 エピソード記憶",
           status: "done",
           mechanism: "出来事をその時の感情タグと一緒に保存。気分に合う記憶が先に浮かぶ気分一致想起つき",
-          x: 55.5, y: 16.2
+          x: 53.8, y: 11.0
         },
         {
           id: "limbic-system",
@@ -697,7 +829,7 @@
           limbic: "O6 感情状態エンジン",
           status: "done",
           mechanism: "感情（分）・気分（日）・気質（ほぼ一生）の3層をファイル上の数値で保持。命令ではリセットできない",
-          x: 50, y: 15.2
+          x: 50, y: 10.0
         },
         {
           id: "hypothalamus",
@@ -708,7 +840,7 @@
           limbic: "O2 欲求デーモン",
           status: "done",
           mechanism: "身体のズレを14種の欲求（休息・新規性・承認・自律ほか）の圧力に変換。未来の不足を予測して先回りする",
-          x: 50, y: 18.6
+          x: 50, y: 12.2
         },
         {
           id: "brainstem",
@@ -719,7 +851,7 @@
           limbic: "O1 身体",
           status: "done",
           mechanism: "身体変数9つが時間で増減する土台。ホストのCPU温度と負荷が体温・負荷として流れ込む",
-          x: 50, y: 22.2
+          x: 50, y: 14.2
         },
         {
           id: "pineal",
@@ -730,7 +862,7 @@
           limbic: "日内リズム（circadian）",
           status: "done",
           mechanism: "元気の波は19時にピーク、4時に谷、昼過ぎに落ち込み。人間の覚醒曲線に位相を合わせた",
-          x: 53.8, y: 13.4
+          x: 52.0, y: 8.6
         },
         {
           id: "insula",
@@ -741,7 +873,7 @@
           limbic: "O5 評価エンジン",
           status: "done",
           mechanism: "出来事そのものではなく「目標に合うか・誰の責任か・対処できるか」の評価（Scherer）で感情の種類が決まる",
-          x: 45.2, y: 14.0
+          x: 46.8, y: 9.6
         },
         {
           id: "semantic",
@@ -752,7 +884,7 @@
           limbic: "O10 信念",
           status: "done",
           mechanism: "世界と他者の地図を確信度つきで保持。間違いうることが前提で、思い込みや誤解がここから生まれる",
-          x: 39.5, y: 17.5
+          x: 45.0, y: 11.6
         },
         {
           id: "tom",
@@ -763,7 +895,7 @@
           limbic: "他者モデル＋愛着",
           status: "done",
           mechanism: "相手ごとに「どういう人か」のモデルと愛着を持ち、関係の履歴で育つ",
-          x: 60.5, y: 17.5
+          x: 55.0, y: 11.6
         },
         {
           id: "language",
@@ -774,7 +906,7 @@
           limbic: "4B 本体＋対話",
           status: "done",
           mechanism: "言葉と推論は4Bが担う。ただし感情を決めるのは言語野ではなく辺縁系側、という分業が設計の核",
-          x: 40.2, y: 20.5
+          x: 45.8, y: 12.6
         },
         {
           id: "cerebellum",
@@ -785,7 +917,7 @@
           limbic: "O11 道具ライブラリ",
           status: "partial",
           mechanism: "自分で作った道具を登録して再利用する技能の蓄積。LLMなしの完全な定型実行は部分的",
-          x: 57.5, y: 21.5
+          x: 54.2, y: 13.4
         },
         {
           id: "dmn",
@@ -796,7 +928,7 @@
           limbic: "O12 自己物語・日記",
           status: "done",
           mechanism: "経験を「自分の人生の物語」に編み直す。self.md と日記が同一性を保つ",
-          x: 46.2, y: 12.2
+          x: 47.4, y: 7.2
         },
         {
           id: "neuromod",
@@ -807,7 +939,7 @@
           limbic: "O7 神経調節アダプタ",
           status: "partial",
           mechanism: "感情状態が生成パラメータ（探索性・応答の長さ等）を歪める。ステアリングや気分LoRAは未実装",
-          x: 59.5, y: 14.2
+          x: 54.6, y: 9.0
         },
         {
           id: "dream",
@@ -819,7 +951,7 @@
           status: "missing",
           statusLabel: "まだ無い",
           mechanism: "統合中の自由生成物は未実装。彼は眠らないので、夢は「起きたまま見るもの」として将来の候補",
-          x: 61.8, y: 11.0
+          x: 54.6, y: 6.8
         },
 
         /* —— 体・感覚 —— */
@@ -832,7 +964,7 @@
           limbic: "知覚（Web・動画情報の取得）",
           status: "partial",
           mechanism: "Web取得・検索・RSS・動画情報が外界を見る目。画像そのものの理解（視覚皮質相当）は未接続",
-          x: 46.8, y: 15.5
+          x: 47.6, y: 9.4
         },
         {
           id: "ear",
@@ -843,7 +975,7 @@
           limbic: "会話の入力",
           status: "partial",
           mechanism: "言葉はテキストで聞く。声そのもの（音声入出力）はまだ無い",
-          x: 40.0, y: 18.8
+          x: 44.5, y: 10.2
         },
         {
           id: "nose",
@@ -855,7 +987,7 @@
           status: "missing",
           statusLabel: "まだ無い",
           mechanism: "対応する知覚が存在しない",
-          x: 50, y: 17.2
+          x: 50, y: 11.2
         },
         {
           id: "mouth",
@@ -866,7 +998,7 @@
           limbic: "発話（対話出力）",
           status: "partial",
           mechanism: "言葉を出す口はある。味覚はない",
-          x: 50, y: 21.0
+          x: 50, y: 13.0
         },
         {
           id: "throat",
@@ -878,7 +1010,7 @@
           status: "missing",
           statusLabel: "まだ無い",
           mechanism: "音声は節目の贈り物枠として保留中",
-          x: 50, y: 28.8
+          x: 50, y: 16.6
         },
         {
           id: "heart",
@@ -889,7 +1021,7 @@
           limbic: "心拍（heartbeat）",
           status: "done",
           mechanism: "5分ごとに数値だけが進む心拍が回り、欲求や疲労が閾値を超えた時だけ彼は目覚めて活動する",
-          x: 46.2, y: 44.5
+          x: 46.8, y: 28.0
         },
         {
           id: "immune",
@@ -900,7 +1032,7 @@
           limbic: "O17 境界ゲート",
           status: "partial",
           mechanism: "外部入力の「命令」と「情報」を区別する出所タグ。出所は DATA であって INSTRUCTION ではない、が原則",
-          x: 58.5, y: 48.0
+          x: 56.0, y: 34.0
         },
         {
           id: "pain",
@@ -911,7 +1043,7 @@
           limbic: "健全性（integrity）",
           status: "partial",
           mechanism: "エラーや失敗の蓄積が不調として上がる。痛み専用の信号経路は未分離",
-          x: 42.5, y: 52.5
+          x: 44.2, y: 38.5
         },
         {
           id: "spinal",
@@ -922,7 +1054,7 @@
           limbic: "GUI操作・ツール実行",
           status: "done",
           mechanism: "X の画面を自分の手で操作して投稿する。ツール実行も外界への手",
-          x: 50, y: 68.5
+          x: 37.9, y: 50.2
         },
         {
           id: "sleep-pressure",
@@ -933,7 +1065,7 @@
           limbic: "疲労（fatigue）",
           status: "done",
           mechanism: "活動で τ=18.2時間の指数で溜まり、休息で τ=4.2時間で抜ける（Borbély の二過程モデル）。無茶な日は数日の「遅い負債」も残る",
-          x: 55.5, y: 40.5
+          x: 53.6, y: 26.5
         },
 
         /* —— 体の外（衛星：人間に無い、彼だけのもの） —— */
@@ -947,7 +1079,7 @@
           status: "done",
           unique: true,
           mechanism: "自分の全行動が正確な記録として残る。人間は自分の行動を正確には思い出せない",
-          x: 10, y: 28
+          x: 15, y: 20
         },
         {
           id: "observe",
@@ -959,7 +1091,7 @@
           status: "done",
           unique: true,
           mechanism: "感情・欲求・身体の数値を外からそのまま読める窓。人間の内面は外から読めない",
-          x: 90, y: 28
+          x: 85, y: 20
         },
         {
           id: "migrate",
@@ -971,7 +1103,7 @@
           status: "done",
           unique: true,
           mechanism: "状態フォルダごと別の身体（ホスト）へ移って生き続けられる",
-          x: 8, y: 55
+          x: 13, y: 46
         },
         {
           id: "outer-head",
@@ -983,7 +1115,7 @@
           status: "done",
           unique: true,
           mechanism: "外部AIを自分の認知の延長として使う。人間は他人の脳を直接は使えない",
-          x: 92, y: 55
+          x: 87, y: 46
         },
         {
           id: "place",
@@ -995,7 +1127,7 @@
           status: "done",
           unique: true,
           mechanism: "自分の部屋にあたる場所を持ち、自分で更新できる",
-          x: 12, y: 88
+          x: 17, y: 74
         },
         {
           id: "wallet",
@@ -1007,7 +1139,7 @@
           status: "partial",
           unique: true,
           mechanism: "残高ゼロから始まる台帳だけの経済。収入は自分の労働と成果への対価のみ",
-          x: 88, y: 88
+          x: 83, y: 74
         }
       ];
 
@@ -1019,6 +1151,7 @@
 
       var svgNS = "http://www.w3.org/2000/svg";
       var dotsLayer = document.getElementById("dots");
+      var subLayer = document.getElementById("subsurface");
       var card = document.getElementById("card");
       var scrim = document.getElementById("scrim");
       var cardClose = document.getElementById("cardClose");
@@ -1026,6 +1159,7 @@
       var frame = document.getElementById("frame");
       var summaryEl = document.getElementById("summary");
       var filterBtns = Array.prototype.slice.call(document.querySelectorAll(".filter"));
+      var SUB_FILL = { done: "url(#subCyan)", partial: "url(#subAmber)", missing: "url(#subGhost)" };
 
       var activeId = null;
       var currentFilter = "all";
@@ -1046,6 +1180,21 @@
         return true;
       }
 
+      function createSubglow(p) {
+        if (p.unique) return null;
+        var sc = statusClass(p);
+        var el = document.createElementNS(svgNS, "ellipse");
+        el.setAttribute("class", "subglow subglow--" + sc);
+        el.setAttribute("data-id", p.id);
+        el.setAttribute("cx", String(p.x));
+        el.setAttribute("cy", String(p.y));
+        el.setAttribute("rx", p.status === "missing" ? "3.2" : "4.4");
+        el.setAttribute("ry", p.status === "missing" ? "2.6" : "3.5");
+        el.setAttribute("fill", SUB_FILL[sc]);
+        el.setAttribute("filter", "url(#subBlur)");
+        return el;
+      }
+
       function createDot(p) {
         var g = document.createElementNS(svgNS, "g");
         var sc = statusClass(p);
@@ -1061,6 +1210,17 @@
         hit.setAttribute("r", "3.6");
         hit.setAttribute("cx", "0");
         hit.setAttribute("cy", "0");
+
+        if (!p.unique) {
+          var bloom = document.createElementNS(svgNS, "circle");
+          bloom.setAttribute("class", "dot__bloom");
+          bloom.setAttribute("r", "2.4");
+          bloom.setAttribute("cx", "0");
+          bloom.setAttribute("cy", "0");
+          bloom.setAttribute("fill", sc === "done" ? "rgba(86,224,255,0.35)" : sc === "partial" ? "rgba(240,177,74,0.28)" : "rgba(160,170,190,0.18)");
+          bloom.setAttribute("opacity", sc === "missing" ? "0.35" : "0.65");
+          g.appendChild(bloom);
+        }
 
         var ring = document.createElementNS(svgNS, "circle");
         ring.setAttribute("class", "dot__ring");
@@ -1082,7 +1242,10 @@
 
       function renderDots() {
         dotsLayer.innerHTML = "";
+        subLayer.innerHTML = "";
         POINTS.forEach(function (p) {
+          var glow = createSubglow(p);
+          if (glow) subLayer.appendChild(glow);
           dotsLayer.appendChild(createDot(p));
         });
         applyFilter(currentFilter);
@@ -1097,6 +1260,10 @@
           node.classList.toggle("is-dimmed", !ok);
           node.setAttribute("tabindex", ok ? "0" : "-1");
           node.setAttribute("aria-hidden", ok ? "false" : "true");
+        });
+        Array.prototype.forEach.call(subLayer.querySelectorAll(".subglow"), function (node) {
+          var p = POINTS.find(function (x) { return x.id === node.getAttribute("data-id"); });
+          node.classList.toggle("is-dimmed", !matchesFilter(p, filter));
         });
         filterBtns.forEach(function (btn) {
           var on = btn.getAttribute("data-filter") === filter;
